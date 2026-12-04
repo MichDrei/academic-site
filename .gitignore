@@ -1,0 +1,13 @@
+# Hugo build output
+public/
+resources/
+.hugo_build.lock
+
+# Generated in CI from the PDF's last commit date (do not commit)
+data/cv_meta.yaml
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

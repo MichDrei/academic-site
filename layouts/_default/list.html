@@ -1,0 +1,17 @@
+{{ define "main" }}
+{{ partial "page-header.html" (dict "kicker" "Archive" "title" .Title "lead" (.Description | default "")) }}
+<section class="section section--tight">
+  <div class="container">
+    <div class="project-grid">
+      {{- range .Pages }}
+      <article class="project-card">
+        <div class="project-body">
+          <h3 class="project-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          <p class="project-summary">{{ .Summary | plainify }}</p>
+        </div>
+      </article>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{ end }}

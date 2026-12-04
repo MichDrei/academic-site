@@ -1,0 +1,73 @@
+{{ define "main" }}
+{{- $project := . -}}
+<article class="detail project-detail">
+  <div class="container detail-container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ "/" | relURL }}">Home</a><span aria-hidden="true">/</span>
+      <a href="{{ "/projects/" | relURL }}">Projects</a><span aria-hidden="true">/</span>
+      <span aria-current="page">{{ .Title }}</span>
+    </nav>
+
+    <header class="detail-header project-header">
+      <div class="project-tags">
+        {{- range .Params.tags }}<span class="tag tag--neutral">{{ . }}</span>{{ end }}
+        {{- with .Params.status }}<span class="project-status project-status--inline">{{ . }}</span>{{ end }}
+      </div>
+      <h1 class="detail-title">{{ .Title }}</h1>
+      {{- with .Params.subtitle }}<p class="detail-subtitle">{{ . }}</p>{{ end }}
+    </header>
+
+    {{- with .Params.cover }}
+    <figure class="detail-figure">
+      <img src="{{ . | relURL }}" alt="{{ $project.Params.cover_alt | default $project.Title }}" width="1200" height="675">
+    </figure>
+    {{- end }}
+
+    <div class="detail-grid">
+      <div class="detail-main">
+        <div class="prose">
+          {{ .Content }}
+        </div>
+
+        {{- with .Params.gallery }}
+        <section class="gallery-section">
+          <h2 class="detail-h2">Gallery</h2>
+          <div class="gallery">
+            {{- range . }}
+            <figure>
+              <img src="{{ .image | relURL }}" alt="{{ .caption | default "Project image" }}" loading="lazy" width="960" height="540">
+              {{- with .caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+            </figure>
+            {{- end }}
+          </div>
+        </section>
+        {{- end }}
+
+        {{- with .Params.links }}
+        <div class="detail-actions">
+          {{- range . }}{{ $link := . }}{{ with .url }}
+          <a class="btn btn--primary" href="{{ . }}" {{ if not (hasPrefix . "/") }}target="_blank" rel="noopener"{{ end }}>{{ $link.name }}</a>
+          {{- end }}{{ end }}
+        </div>
+        {{- end }}
+
+        <div class="detail-actions">
+          <a class="btn btn--ghost" href="{{ "/projects/" | relURL }}">{{ partial "icon.html" (dict "name" "arrow-left" "class" "icon icon-sm") }} All projects</a>
+        </div>
+      </div>
+
+      <aside class="detail-aside">
+        <div class="aside-card">
+          <p class="mini-label">Project facts</p>
+          <dl class="aside-list">
+            {{- with .Params.role }}<div><dt>Role</dt><dd>{{ . }}</dd></div>{{ end }}
+            {{- with .Params.timeframe }}<div><dt>Timeframe</dt><dd>{{ . }}</dd></div>{{ end }}
+            {{- with .Params.status }}<div><dt>Status</dt><dd>{{ . }}</dd></div>{{ end }}
+          </dl>
+          <p class="aside-note">Details are limited to what can be shared publicly.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</article>
+{{ end }}

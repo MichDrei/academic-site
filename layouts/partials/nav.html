@@ -1,0 +1,60 @@
+{{- $author := site.GetPage "/authors/admin" -}}
+<header class="site-nav" data-nav>
+  <div class="container nav-inner">
+    <a class="brand" href="{{ "/" | relURL }}" aria-label="{{ site.Title }} — home">
+      <span class="brand-mark" aria-hidden="true">Z</span>
+      <span class="brand-text">
+        <span class="brand-name">{{ site.Title }}</span>
+        <span class="brand-sub">Robotics · Dexterous Manipulation</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary navigation">
+      {{- range site.Menus.main -}}
+        {{- if not .Params.cta }}
+          {{- $section := "" -}}
+          {{- if strings.Contains .URL "#" }}{{ $section = index (split .URL "#") 1 }}{{ end -}}
+          <a href="{{ .URL | relURL }}" {{ with $section }}data-spy="{{ . }}"{{ end }}>{{ .Name }}</a>
+        {{- end -}}
+      {{- end -}}
+    </nav>
+
+    <div class="nav-actions">
+      {{- range site.Menus.main -}}
+        {{- if .Params.cta }}
+          <a class="nav-cta" href="{{ .URL | relURL }}" {{ if .Params.newTab }}target="_blank" rel="noopener"{{ end }}>
+            {{ partial "icon.html" (dict "name" "document" "class" "icon icon-sm") }}
+            <span>{{ .Name }}</span>
+          </a>
+        {{- end -}}
+      {{- end -}}
+
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme" title="Switch color theme">
+        <span class="theme-icon theme-icon--light">{{ partial "icon.html" (dict "name" "moon" "class" "icon") }}</span>
+        <span class="theme-icon theme-icon--dark">{{ partial "icon.html" (dict "name" "sun" "class" "icon") }}</span>
+      </button>
+
+      <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="menu-icon-open">{{ partial "icon.html" (dict "name" "menu" "class" "icon") }}</span>
+        <span class="menu-icon-close">{{ partial "icon.html" (dict "name" "close" "class" "icon") }}</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-panel" id="mobile-menu" hidden>
+    <nav class="mobile-links" aria-label="Mobile navigation">
+      {{- range site.Menus.main -}}
+        <a href="{{ .URL | relURL }}" {{ if .Params.newTab }}target="_blank" rel="noopener"{{ end }} class="{{ if .Params.cta }}mobile-cta{{ end }}">
+          <span>{{ .Name }}</span>
+          {{ if .Params.newTab }}{{ partial "icon.html" (dict "name" "arrow-up-right" "class" "icon icon-sm") }}{{ else }}{{ partial "icon.html" (dict "name" "arrow-right" "class" "icon icon-sm") }}{{ end }}
+        </a>
+      {{- end -}}
+    </nav>
+    <div class="mobile-meta">
+      {{- with $author -}}
+        <a href="mailto:{{ .Params.email | default "zhangzhenyuan51@outlook.com" }}">{{ .Params.email | default "zhangzhenyuan51@outlook.com" }}</a>
+        <span>{{ .Params.location | default "Shenzhen, China" }}</span>
+      {{- end -}}
+    </div>
+  </div>
+</header>

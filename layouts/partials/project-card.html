@@ -1,0 +1,23 @@
+{{- $project := . -}}
+{{- $tags := $project.Params.tags | default (slice) -}}
+<article class="project-card" data-tags="{{ delimit $tags " " }}" data-project-card>
+  <a class="project-cover" href="{{ $project.RelPermalink }}" aria-label="Open {{ $project.Title }}">
+    {{- with $project.Params.cover }}
+      <img src="{{ . | relURL }}" alt="{{ $project.Params.cover_alt | default $project.Title }}" width="640" height="360" loading="lazy" decoding="async">
+    {{- else }}
+      <span class="project-cover-fallback">{{ partial "icon.html" (dict "name" "code" "class" "icon") }}</span>
+    {{- end }}
+    {{- with $project.Params.status }}<span class="project-status">{{ . }}</span>{{ end }}
+  </a>
+  <div class="project-body">
+    <div class="project-tags">
+      {{- range $tags }}<span class="tag tag--neutral">{{ . }}</span>{{ end }}
+    </div>
+    <h3 class="project-title"><a href="{{ $project.RelPermalink }}">{{ $project.Title }}</a></h3>
+    <p class="project-summary">{{ $project.RawSummary }}</p>
+    <div class="project-foot">
+      <span class="project-time">{{ $project.Params.timeframe }}</span>
+      <span class="project-arrow" aria-hidden="true">{{ partial "icon.html" (dict "name" "arrow-up-right" "class" "icon icon-sm") }}</span>
+    </div>
+  </div>
+</article>

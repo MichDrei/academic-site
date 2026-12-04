@@ -1,0 +1,22 @@
+{{- $pubs := sort (where site.RegularPages "Section" "publications") "Date" "desc" -}}
+{{- $featured := first 4 (where $pubs "Params.featured" true) -}}
+<section class="section" id="publications">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">02 — Selected work</p>
+        <h2 class="section-title">Selected Publications</h2>
+      </div>
+      <a class="section-link" href="{{ "/publications/" | relURL }}">Full publication list {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon icon-sm") }}</a>
+    </div>
+
+    <div class="pub-list">
+      {{- range $featured }}{{ partial "pub-card.html" . }}{{ end -}}
+    </div>
+
+    <p class="section-footnote">
+      Also: {{ len hugo.Data.patents }} Chinese invention patent application and 1 manuscript under review.
+      <a href="{{ "/publications/" | relURL }}">Browse all {{ len $pubs }} publications {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon icon-xs") }}</a>
+    </p>
+  </div>
+</section>

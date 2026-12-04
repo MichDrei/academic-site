@@ -1,0 +1,34 @@
+{{- /* CV metadata: single source of truth = static/uploads/CV.pdf */ -}}
+{{- $cfg := site.Params.cv -}}
+{{- $path := $cfg.path | default "uploads/CV.pdf" -}}
+{{- $updated := $cfg.last_updated | default "" -}}
+{{- $source := "manual" -}}
+
+{{- if not $updated -}}
+  {{- with hugo.Data.cv_meta -}}
+    {{- with .updated -}}
+      {{- $updated = . -}}
+      {{- $source = "data/cv_meta.yaml (CI)" -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if not $updated -}}
+  {{- with os.Stat (printf "static/%s" $path) -}}
+    {{- $updated = .ModTime.Format "2006-01-02" -}}
+    {{- $source = "os.Stat" -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $size := "" -}}
+{{- with os.Stat (printf "static/%s" $path) -}}
+  {{- $size = cond (ge .Size 1048576) (printf "%.1f MB" (div (float .Size) 1048576)) (printf "%d KB" (div .Size 1024)) -}}
+{{- end -}}
+
+{{- return dict
+  "url" ($path | relURL)
+  "download_name" ($cfg.download_name | default "CV.pdf")
+  "updated" $updated
+  "size" $size
+  "source" $source
+-}}

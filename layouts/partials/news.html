@@ -1,0 +1,33 @@
+{{- $news := sort hugo.Data.news "date" "desc" -}}
+<section class="section" id="news">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">01 — Updates</p>
+        <h2 class="section-title">News</h2>
+      </div>
+      <p class="section-note">Papers, patents, awards and milestones.</p>
+    </div>
+
+    <div class="news-panel" data-news-panel>
+      <ul class="news-list" data-news-list tabindex="0" aria-label="News updates, newest first">
+        {{- range $i, $item := $news }}
+        <li class="news-item">
+          <time class="news-date" datetime="{{ $item.date }}">{{ (time.AsTime $item.date).Format "2006.01" }}</time>
+          <span class="tag tag--{{ lower $item.tag }}">{{ $item.tag }}</span>
+          <div class="news-text">
+            {{ $item.text | markdownify }}
+            {{- with $item.link }}<a class="news-link" href="{{ . }}">Read more {{ partial "icon.html" (dict "name" "arrow-up-right" "class" "icon icon-xs") }}</a>{{ end -}}
+          </div>
+        </li>
+        {{- end }}
+      </ul>
+      {{- if gt (len $news) 6 }}
+      <button class="news-expand" type="button" data-news-expand>
+        <span data-news-expand-label>Show all {{ len $news }} updates</span>
+        {{ partial "icon.html" (dict "name" "chevron-down" "class" "icon icon-sm") }}
+      </button>
+      {{- end }}
+    </div>
+  </div>
+</section>

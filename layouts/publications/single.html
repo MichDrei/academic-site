@@ -1,0 +1,72 @@
+{{ define "main" }}
+{{- $pub := . -}}
+<article class="detail">
+  <div class="container detail-container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ "/" | relURL }}">Home</a><span aria-hidden="true">/</span>
+      <a href="{{ "/publications/" | relURL }}">Publications</a><span aria-hidden="true">/</span>
+      <span aria-current="page">{{ .Params.venue_short }}</span>
+    </nav>
+
+    <header class="detail-header">
+      <div class="pub-meta">
+        <span class="venue-badge">{{ .Params.venue_short }}</span>
+        {{- with .Params.award }}<span class="award-badge">{{ partial "icon.html" (dict "name" "award" "class" "icon icon-xs") }} {{ . }}</span>{{ end }}
+      </div>
+      <h1 class="detail-title">{{ .Title }}</h1>
+      <p class="detail-authors">
+        {{- range $i, $a := .Params.authors -}}
+          {{- if $i }}<span class="sep">, </span>{{ end -}}
+          {{- if strings.Contains $a "Z. Zhang" }}<strong class="me">{{ $a }}</strong>{{ else }}{{ $a }}{{ end -}}
+        {{- end -}}
+      </p>
+      <p class="detail-venue">{{ .Params.venue }}{{ with .Params.pages }} · {{ . }}{{ end }}{{ with .Params.location }} · {{ . }}{{ end }}</p>
+      {{- if .Params.equal_contribution }}<p class="equal-note">* Equal contribution</p>{{ end }}
+    </header>
+
+    {{- with .Params.image }}
+    <figure class="detail-figure">
+      <img src="{{ . | relURL }}" alt="{{ $pub.Params.image_alt | default $pub.Title }}" width="960" height="540">
+    </figure>
+    {{- end }}
+
+    <div class="detail-grid">
+      <div class="detail-main">
+        <section>
+          <h2 class="detail-h2">Abstract</h2>
+          <p class="detail-abstract">{{ .Params.abstract }}</p>
+        </section>
+
+        <section class="detail-section">
+          <h2 class="detail-h2">Cite this work</h2>
+          {{ partial "bibtex.html" . }}
+        </section>
+
+        <div class="detail-actions">
+          <a class="btn btn--primary" href="https://scholar.google.com/scholar?q={{ .Title | urlquery }}" target="_blank" rel="noopener">
+            {{ partial "icon.html" (dict "name" "scholar" "class" "icon icon-sm") }} Find on Google Scholar
+          </a>
+          <a class="btn btn--ghost" href="{{ "/publications/" | relURL }}">{{ partial "icon.html" (dict "name" "arrow-left" "class" "icon icon-sm") }} All publications</a>
+        </div>
+      </div>
+
+      <aside class="detail-aside">
+        <div class="aside-card">
+          <p class="mini-label">Details</p>
+          <dl class="aside-list">
+            <div><dt>Type</dt><dd>{{ .Params.venue_type | default "Conference" }}</dd></div>
+            <div><dt>Year</dt><dd>{{ .Params.year }}</dd></div>
+            {{- with .Params.pages }}<div><dt>Pages</dt><dd>{{ . }}</dd></div>{{ end }}
+            {{- with .Params.location }}<div><dt>Published by</dt><dd>{{ . }}</dd></div>{{ end }}
+          </dl>
+          {{- with .Params.links }}
+          <div class="aside-links">
+            {{- range . }}{{ $link := . }}{{ with .url }}<a class="chip-btn" href="{{ . }}" {{ if not (hasPrefix . "/") }}target="_blank" rel="noopener"{{ end }}>{{ $link.name }}</a>{{ end }}{{ end }}
+          </div>
+          {{- end }}
+        </div>
+      </aside>
+    </div>
+  </div>
+</article>
+{{ end }}

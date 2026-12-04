@@ -1,0 +1,22 @@
+{{ define "main" }}
+{{- $projects := sort .Pages "Date" "desc" -}}
+{{ partial "page-header.html" (dict
+  "parentName" "Engineering"
+  "parentURL" "/#projects"
+  "kicker" "Engineering portfolio"
+  "title" "Projects"
+  "lead" "Hardware I have designed, built and characterised — from a 16-DoF hand to a 620-unit tactile skin and a fiber-optic sensing platform."
+  "meta" (printf "%d projects · hardware, embedded, simulation" (len $projects))
+) }}
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="project-grid project-grid--wide">
+      {{- range $projects }}{{ partial "project-card.html" . }}{{ end -}}
+    </div>
+    <p class="section-footnote">
+      Looking for code, CAD or experiment logs? <a href="mailto:zhangzhenyuan51@outlook.com">Email me</a> — I am happy to share material that is not public yet.
+    </p>
+  </div>
+</section>
+{{ end }}

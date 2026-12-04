@@ -1,0 +1,72 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  Build the Hugo site and publish it to GitHub Pages on every push to main.
+#  No Node, Go or Hugo Modules are required: this site is a plain Hugo theme.
+# ─────────────────────────────────────────────────────────────────────────────
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.171.0"
+          extended: true
+
+      - name: Setup Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      # A fresh checkout gives every file the current mtime, so os.Stat would
+      # report "today" in CI. Derive the real date from the PDF's last commit
+      # and expose it through data/cv_meta.yaml (read first by cv-meta.html).
+      - name: Resolve CV last-updated date
+        run: |
+          if [ -f static/uploads/CV.pdf ]; then
+            DATE="$(git log -1 --format=%cs -- static/uploads/CV.pdf)"
+            if [ -z "$DATE" ]; then DATE="$(date -u +%F)"; fi
+            printf 'updated: "%s"\n' "$DATE" > data/cv_meta.yaml
+            echo "CV last updated: $DATE"
+          fi
+
+      - name: Build with Hugo
+        env:
+          HUGO_ENVIRONMENT: production
+        run: |
+          hugo --minify --gc --baseURL "${{ steps.pages.outputs.base_url }}/"
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ./public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

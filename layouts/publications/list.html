@@ -1,0 +1,75 @@
+{{ define "main" }}
+{{- $pubs := sort .Pages "Date" "desc" -}}
+{{ partial "page-header.html" (dict
+  "parentName" "Research"
+  "parentURL" "/#publications"
+  "kicker" "Research output"
+  "title" "Publications"
+  "lead" "Peer-reviewed papers, conference proceedings and manuscripts in progress. A full list, newest first."
+  "meta" (printf "%d entries · 2024–2026" (len $pubs))
+) }}
+
+<section class="section section--tight">
+  <div class="container">
+    {{- range $pubs.GroupByDate "2006" }}
+    <div class="year-group">
+      <h2 class="year-heading">{{ .Key }}</h2>
+      <ol class="pub-rows">
+        {{- range $i, $p := .Pages }}
+        <li class="pub-row">
+          <span class="pub-row-index">{{ printf "%02d" (add $i 1) }}</span>
+          <div class="pub-row-main">
+            <h3 class="pub-row-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+            <p class="pub-row-authors">
+              {{- range $i, $a := .Params.authors -}}
+                {{- if $i }}<span class="sep">, </span>{{ end -}}
+                {{- if strings.Contains $a "Z. Zhang" }}<strong class="me">{{ $a }}</strong>{{ else }}{{ $a }}{{ end -}}
+              {{- end -}}
+            </p>
+            <p class="pub-row-venue">
+              {{ .Params.venue }}{{ with .Params.pages }} · {{ . }}{{ end }}
+              {{- with .Params.award }} <span class="award-badge">{{ partial "icon.html" (dict "name" "award" "class" "icon icon-xs") }} {{ . }}</span>{{ end -}}
+            </p>
+          </div>
+          <div class="pub-row-links">
+            {{- with $p.Params.links }}{{ range . }}{{ $link := . }}{{ with .url }}<a class="chip-btn" href="{{ . }}">{{ $link.name | default "Link" }}</a>{{ end }}{{ end }}{{ end }}
+            <a class="chip-btn" href="https://scholar.google.com/scholar?q={{ .Title | urlquery }}" target="_blank" rel="noopener">Scholar</a>
+            {{ partial "bibtex.html" . }}
+          </div>
+        </li>
+        {{- end }}
+      </ol>
+    </div>
+    {{- end }}
+
+    {{- with hugo.Data.patents }}
+    <div class="year-group">
+      <h2 class="year-heading">Patent</h2>
+      <ol class="pub-rows">
+        {{- range $i, $pat := . }}
+        <li class="pub-row">
+          <span class="pub-row-index">P{{ add $i 1 }}</span>
+          <div class="pub-row-main">
+            <h3 class="pub-row-title">{{ $pat.title }}</h3>
+            <p class="pub-row-authors">
+              {{- range $j, $inv := $pat.inventors -}}
+                {{- if $j }}<span class="sep">, </span>{{ end -}}
+                {{- if eq $inv "Z. Zhang" }}<strong class="me">{{ $inv }}</strong>{{ else }}{{ $inv }}{{ end -}}
+              {{- end -}}
+            </p>
+            <p class="pub-row-venue">{{ $pat.type }} · Application No. {{ $pat.number }} · filed {{ $pat.filed }} · {{ $pat.status }}</p>
+          </div>
+          <div class="pub-row-links"><span class="venue-badge">Patent</span></div>
+        </li>
+        {{- end }}
+      </ol>
+    </div>
+    {{- end }}
+
+    <p class="section-footnote">
+      Missing a PDF or DOI? Links appear automatically once added to each publication's front matter.
+      <a href="{{ "/#publications" | relURL }}">Back to selected work {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon icon-xs") }}</a>
+    </p>
+  </div>
+</section>
+{{ end }}

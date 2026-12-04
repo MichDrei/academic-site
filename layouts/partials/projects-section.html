@@ -1,0 +1,27 @@
+{{- $projects := sort (where site.RegularPages "Section" "projects") "Date" "desc" -}}
+{{- $filterTags := slice "Hardware" "Simulation" "Embedded" -}}
+<section class="section" id="projects">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">03 — Engineering portfolio</p>
+        <h2 class="section-title">Projects</h2>
+      </div>
+      <p class="section-note">Hardware built, sensors integrated, systems modelled.</p>
+    </div>
+
+    <div class="filter-bar" role="group" aria-label="Filter projects">
+      <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All <span class="filter-count">{{ len $projects }}</span></button>
+      {{- range $filterTags }}
+        {{- $tag := . -}}
+        {{- $count := len (where $projects "Params.tags" "intersect" (slice $tag)) -}}
+        <button class="filter-btn" type="button" data-filter="{{ $tag }}" aria-pressed="false">{{ $tag }} <span class="filter-count">{{ $count }}</span></button>
+      {{- end }}
+    </div>
+
+    <div class="project-grid" data-project-grid>
+      {{- range $projects }}{{ partial "project-card.html" . }}{{ end -}}
+    </div>
+    <p class="filter-empty" data-filter-empty hidden>No projects in this category yet.</p>
+  </div>
+</section>

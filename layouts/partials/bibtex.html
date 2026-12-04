@@ -1,0 +1,15 @@
+{{- /* BibTeX disclosure + copy button. Context: a page. */ -}}
+{{- with .Params.bibtex -}}
+<details class="bibtex">
+  <summary class="chip-btn">
+    {{ partial "icon.html" (dict "name" "code" "class" "icon icon-xs") }} BibTeX
+  </summary>
+  <div class="bibtex-body">
+    <pre><code>{{ . }}</code></pre>
+    <button class="copy-btn" type="button" data-copy-bibtex aria-label="Copy BibTeX">
+      {{ partial "icon.html" (dict "name" "copy" "class" "icon icon-xs") }}
+      <span>Copy</span>
+    </button>
+  </div>
+</details>
+{{- end -}}

@@ -1,0 +1,43 @@
+{{- $author := site.GetPage "/authors/admin" -}}
+{{- $cv := partial "cv-meta.html" . -}}
+{{- $email := "zhangzhenyuan51@outlook.com" -}}
+{{- with $author }}{{ $email = .Params.email | default $email }}{{ end -}}
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">Z</span>
+      <div>
+        <p class="footer-name">{{ site.Title }}</p>
+        <p class="footer-tagline">Dexterous hands · tactile sensing · embodied manipulation</p>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <p class="footer-label">Contact</p>
+      <a href="mailto:{{ $email }}">{{ $email }}</a>
+      <span>Shenzhen, China</span>
+    </div>
+
+    <div class="footer-col">
+      <p class="footer-label">Elsewhere</p>
+      {{- with $author -}}
+        {{- range .Params.links -}}
+          {{- if and .url (ne .icon "mail") -}}
+            <a href="{{ .url }}" target="_blank" rel="noopener">{{ .label }}</a>
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    </div>
+
+    <div class="footer-col footer-cv">
+      <p class="footer-label">Curriculum Vitae</p>
+      <a href="{{ $cv.url }}" target="_blank" rel="noopener">Download PDF</a>
+      {{- with $cv.updated }}<span class="mono">Last updated {{ . }}</span>{{ end }}
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>© {{ now.Format "2006" }} {{ site.Title }}. All rights reserved.</p>
+    <p class="footer-built">Built with <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> · <a href="#top">Back to top ↑</a></p>
+  </div>
+</footer>

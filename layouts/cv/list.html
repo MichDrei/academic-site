@@ -1,0 +1,70 @@
+{{ define "main" }}
+{{- $cv := partial "cv-meta.html" . -}}
+<section class="page-hero cv-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ "/" | relURL }}">Home</a><span aria-hidden="true">/</span>
+      <span aria-current="page">CV</span>
+    </nav>
+    <p class="eyebrow">Curriculum Vitae</p>
+    <div class="cv-head">
+      <div>
+        <h1 class="page-title">Zhenyuan Zhang — CV</h1>
+        <p class="page-lead">The PDF below is the single source of truth for this website: replace the file, push, and the download and date update automatically.</p>
+      </div>
+      <div class="cv-actions">
+        <a class="btn btn--primary" href="{{ $cv.url }}" download="{{ $cv.download_name }}">
+          {{ partial "icon.html" (dict "name" "download" "class" "icon icon-sm") }}
+          Download PDF
+        </a>
+        <a class="btn btn--ghost" href="{{ $cv.url }}" target="_blank" rel="noopener">
+          {{ partial "icon.html" (dict "name" "window" "class" "icon icon-sm") }}
+          Open in new tab
+        </a>
+      </div>
+    </div>
+    <div class="cv-meta-row">
+      {{- with $cv.updated }}<p class="cv-updated">Last updated <time datetime="{{ . }}">{{ . }}</time></p>{{ end }}
+      {{- with $cv.size }}<span class="dot-sep" aria-hidden="true">·</span><p>PDF, {{ . }}</p>{{ end }}
+      <span class="dot-sep" aria-hidden="true">·</span>
+      <p>Download saves as <code>{{ $cv.download_name }}</code></p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="cv-viewer" data-cv-viewer data-pdf="{{ $cv.url }}">
+      <div class="cv-toolbar">
+        <p class="cv-toolbar-label">{{ partial "icon.html" (dict "name" "document" "class" "icon icon-sm") }} PDF preview</p>
+        <p class="cv-status" data-cv-status>Loading preview…</p>
+      </div>
+      <div class="cv-pages" data-cv-pages></div>
+      <div class="cv-error" data-cv-error hidden>
+        <p class="cv-error-title">Inline preview unavailable</p>
+        <p data-cv-error-message>The preview could not be loaded in this browser.</p>
+        <a class="btn btn--primary" href="{{ $cv.url }}" download="{{ $cv.download_name }}">Download the CV instead</a>
+      </div>
+      <noscript>
+        <p class="cv-noscript">JavaScript is disabled. <a href="{{ $cv.url }}">Open the CV PDF</a>.</p>
+      </noscript>
+    </div>
+    <div class="cv-foot">
+      <p>Prefer a one-page overview? The <a href="{{ "/#experience" | relURL }}">experience section</a> and <a href="{{ "/#publications" | relURL }}">publication list</a> on the home page cover the same material.</p>
+      <p class="mono">CV_LAST_UPDATED={{ $cv.updated | default "unknown" }} · SOURCE={{ $cv.source }}</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  // PDF.js (v6) uses Promise.withResolvers; provide it for slightly older browsers.
+  if (!Promise.withResolvers) {
+    Promise.withResolvers = function () {
+      var resolve, reject;
+      var promise = new Promise(function (res, rej) { resolve = res; reject = rej; });
+      return { promise: promise, resolve: resolve, reject: reject };
+    };
+  }
+</script>
+<script type="module" src="{{ "js/cv-viewer.js" | relURL }}"></script>
+{{ end }}

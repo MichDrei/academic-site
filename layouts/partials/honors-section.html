@@ -1,0 +1,52 @@
+{{- $cv := hugo.Data.cv -}}
+<section class="section" id="honors">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">05 — Recognition &amp; community</p>
+        <h2 class="section-title">Honors &amp; Service</h2>
+      </div>
+      <p class="section-note">Selected awards, and ways I contribute to the lab community.</p>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <div class="panel-head">
+          <h3 class="panel-title">{{ partial "icon.html" (dict "name" "award" "class" "icon icon-sm") }} Selected honors</h3>
+          <span class="panel-count">{{ len $cv.honors }}</span>
+        </div>
+        <ul class="honor-list">
+          {{- range $cv.honors }}
+          <li class="honor-item">
+            <span class="honor-year">{{ .year }}</span>
+            <div>
+              <p class="honor-title">{{ .title }}</p>
+              <p class="honor-issuer">{{ .issuer }}{{ with .note }} · {{ . }}{{ end }}</p>
+            </div>
+            {{- with .level }}<span class="honor-level">{{ . }}</span>{{ end }}
+          </li>
+          {{- end }}
+        </ul>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3 class="panel-title">{{ partial "icon.html" (dict "name" "book" "class" "icon icon-sm") }} Academic service</h3>
+          <span class="panel-count">{{ len $cv.service }}</span>
+        </div>
+        <ul class="service-list">
+          {{- range $cv.service }}
+          <li class="service-item">
+            <span class="honor-year">{{ .year }}</span>
+            <div>
+              <p class="honor-title">{{ .title }}</p>
+              <p class="honor-issuer">{{ .org }}</p>
+              <p class="service-summary">{{ .summary }}</p>
+            </div>
+          </li>
+          {{- end }}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

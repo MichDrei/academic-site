@@ -1,0 +1,46 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  Site configuration
+#  Everything a visitor sees is generated from content/ and data/.
+# ─────────────────────────────────────────────────────────────────────────────
+baseURL: "https://YOUR-USERNAME.github.io/"   # ← change after creating the GitHub repo
+title: "Zhenyuan Zhang"
+locale: "en-US"
+defaultContentLanguage: "en"
+enableRobotsTXT: true
+enableEmoji: true
+summaryLength: 36
+pagination:
+  pagerSize: 20
+
+# Markdown / HTML rendering
+markup:
+  goldmark:
+    renderer:
+      unsafe: true          # lets you embed HTML (video, figures) inside Markdown
+    extensions:
+      passthrough:
+        enable: true        # keep $...$ / $$...$$ intact for KaTeX
+        delimiters:
+          block:
+            - ["$$", "$$"]
+            - ["\\[", "\\]"]
+          inline:
+            - ["$", "$"]
+            - ["\\(", "\\)"]
+  highlight:
+    noClasses: false
+    lineNos: false
+  tableOfContents:
+    startLevel: 2
+
+outputs:
+  home: ["HTML", "RSS"]
+  section: ["HTML", "RSS"]
+
+disableKinds: ["taxonomy", "term"]
+
+# Ignore the local build output and OS noise
+ignoreFiles: ["\\.DS_Store$", "\\.ipynb_checkpoints$"]
+
+build:
+  writeStats: false

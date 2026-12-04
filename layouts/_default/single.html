@@ -1,0 +1,6 @@
+{{ define "main" }}
+{{ partial "page-header.html" (dict "kicker" "Page" "title" .Title "lead" .Description) }}
+<section class="section section--tight">
+  <div class="container"><div class="prose">{{ .Content }}</div></div>
+</section>
+{{ end }}

@@ -1,0 +1,26 @@
+# Top navigation. `cta: true` renders the highlighted button on the right.
+main:
+  - name: Home
+    url: "/#top"
+    weight: 10
+  - name: News
+    url: "/#news"
+    weight: 20
+  - name: Publications
+    url: "/#publications"
+    weight: 30
+  - name: Projects
+    url: "/#projects"
+    weight: 40
+  - name: Experience
+    url: "/#experience"
+    weight: 50
+  - name: Honors
+    url: "/#honors"
+    weight: 60
+  - name: CV
+    url: "/cv/"
+    weight: 70
+    params:
+      cta: true
+      newTab: true

@@ -1,0 +1,99 @@
+{{- /* Shared <head> for every page. */ -}}
+{{- $author := site.GetPage "/authors/admin" -}}
+{{- $title := printf "%s · %s" .Title site.Title -}}
+{{- if .IsHome -}}
+  {{- $title = printf "%s — Robotics, Dexterous Manipulation & Tactile Sensing" site.Title -}}
+{{- end -}}
+{{- $desc := .Description | default site.Params.description -}}
+{{- $ogImage := site.Params.og_image | absURL -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbfbf9">
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc | plainify | truncate 200 "" }}">
+<meta name="author" content="{{ site.Title }}">
+{{- with site.Params.keywords }}<meta name="keywords" content="{{ delimit . ", " }}">{{ end }}
+<link rel="canonical" href="{{ .Permalink }}">
+
+{{- /* Open Graph / Twitter */ -}}
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc | plainify | truncate 200 "" }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:image" content="{{ $ogImage }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $desc | plainify | truncate 200 "" }}">
+<meta name="twitter:image" content="{{ $ogImage }}">
+
+{{- /* Theme is applied before first paint to avoid a flash. */ -}}
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('theme');
+      var theme = saved || '{{ site.Params.appearance.default_theme | default "system" }}';
+      if (theme === 'system') {
+        theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.dataset.theme = theme;
+    } catch (e) {
+      document.documentElement.dataset.theme = 'light';
+    }
+  })();
+</script>
+
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ "uploads/avatar.jpg" | relURL }}">
+
+{{- /* Self-hosted fonts: no third-party requests, no layout shift. */ -}}
+<link rel="preload" href="{{ "fonts/inter-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/newsreader-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+
+{{- $css := resources.Get "css/main.css" | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+
+{{- if or (eq .Section "projects") .Params.math }}
+  <link rel="stylesheet" href="{{ "katex/katex.min.css" | relURL }}">
+  <script defer src="{{ "katex/katex.min.js" | relURL }}"></script>
+  <script defer src="{{ "katex/auto-render.min.js" | relURL }}"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false},
+            {left: '\\(', right: '\\)', display: false},
+            {left: '\\[', right: '\\]', display: true}
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+{{- end }}
+
+{{- if .IsHome }}
+<script type="application/ld+json">
+{{- $sameAs := slice -}}
+{{- with $author }}{{ range .Params.links }}{{ if and .url (ne .icon "mail") }}{{ $sameAs = $sameAs | append .url }}{{ end }}{{ end }}{{ end -}}
+{{- $ld := dict
+  "@context" "https://schema.org"
+  "@type" "Person"
+  "name" site.Title
+  "alternateName" (cond (ne $author nil) $author.Params.name_zh "")
+  "url" site.BaseURL
+  "jobTitle" (cond (ne $author nil) $author.Params.role "")
+  "description" (site.Params.description | plainify)
+  "affiliation" (dict "@type" "Organization" "name" "Shenzhen Technology University" "url" "https://www.sztu.edu.cn/")
+  "sameAs" $sameAs
+  "knowsAbout" (cond (ne $author nil) $author.Params.interests (slice))
+-}}
+{{ $ld | jsonify (dict "indent" "  ") | safeJS }}
+</script>
+{{- end }}
+
+{{- with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
+{{- end }}

@@ -1,0 +1,54 @@
+{{- /* Publication card: image left, text right. Context: a publication page. */ -}}
+{{- $pub := . -}}
+{{- $isMe := "Z. Zhang" -}}
+{{- $scholar := printf "https://scholar.google.com/scholar?q=%s" ($pub.Title | urlquery) -}}
+<article class="pub-card" id="pub-{{ $pub.File.ContentBaseName }}">
+  <a class="pub-figure" href="{{ $pub.RelPermalink }}" aria-label="Open {{ $pub.Title }}">
+    {{- with $pub.Params.image }}
+      <img src="{{ . | relURL }}" alt="{{ $pub.Params.image_alt | default $pub.Title }}" width="640" height="360" loading="lazy" decoding="async">
+    {{- else }}
+      <span class="pub-figure-fallback">{{ partial "icon.html" (dict "name" "document" "class" "icon") }}</span>
+    {{- end }}
+  </a>
+
+  <div class="pub-body">
+    <div class="pub-meta">
+      <span class="venue-badge">{{ $pub.Params.venue_short }}</span>
+      {{- with $pub.Params.award }}
+        <span class="award-badge">{{ partial "icon.html" (dict "name" "award" "class" "icon icon-xs") }} {{ . }}</span>
+      {{- end }}
+    </div>
+
+    <h3 class="pub-title"><a href="{{ $pub.RelPermalink }}">{{ $pub.Title }}</a></h3>
+
+    <p class="pub-authors">
+      {{- range $i, $a := $pub.Params.authors -}}
+        {{- if $i }}<span class="sep">, </span>{{ end -}}
+        {{- if strings.Contains $a $isMe }}<strong class="me">{{ $a }}</strong>{{ else }}{{ $a }}{{ end -}}
+      {{- end -}}
+      {{- if $pub.Params.equal_contribution }}<span class="equal-note">· * equal contribution</span>{{ end -}}
+    </p>
+
+    <p class="pub-venue">{{ $pub.Params.venue }}{{ with $pub.Params.pages }} · {{ . }}{{ end }}{{ with $pub.Params.location }} · {{ . }}{{ end }}</p>
+
+    {{- with $pub.Params.abstract }}<p class="pub-abstract">{{ . }}</p>{{ end }}
+
+    <div class="pub-actions">
+      {{- with $pub.Params.links }}
+        {{- range . }}
+          {{- $link := . }}
+          {{- with .url }}
+          <a class="chip-btn" href="{{ . }}" {{ if not (hasPrefix . "/") }}target="_blank" rel="noopener"{{ end }}>
+            {{ partial "icon.html" (dict "name" "link" "class" "icon icon-xs") }} {{ $link.name | default "Link" }}
+          </a>
+          {{- end }}
+        {{- end }}
+      {{- end }}
+      <a class="chip-btn" href="{{ $scholar }}" target="_blank" rel="noopener">
+        {{ partial "icon.html" (dict "name" "scholar" "class" "icon icon-xs") }} Scholar
+      </a>
+      {{ partial "bibtex.html" $pub }}
+      <a class="chip-btn chip-btn--ghost" href="{{ $pub.RelPermalink }}">Details {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon icon-xs") }}</a>
+    </div>
+  </div>
+</article>

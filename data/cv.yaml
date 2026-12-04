@@ -1,0 +1,139 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  CV DATA — education, research experience, honors, service and skills.
+#  This is the content behind the Experience / Honors sections and the CV page.
+#  Dates are free text; they are displayed exactly as written.
+# ─────────────────────────────────────────────────────────────────────────────
+
+education:
+  - degree: "B.Eng. in Electronic Science and Technology"
+    org: "Shenzhen Technology University"
+    org_url: "https://www.sztu.edu.cn/"
+    date_start: "2022.09"
+    date_end: "2026.07"
+    location: "Shenzhen, China"
+    extra: "GPA 3.7 / 4.5"
+    summary: >-
+      Coursework: Robotics (A+), Microcontrollers and Embedded Systems (A),
+      Digital Circuits (A), Materials Science and Engineering (A).
+    tags: ["Robotics", "Embedded systems", "Mechatronics"]
+
+experience:
+  - role: "Research Assistant"
+    org: "Dexterous Robotics Lab, Shenzhen Technology University"
+    org_url: "https://www.sztu.edu.cn/"
+    date_start: "2025.08"
+    date_end: "Present"
+    location: "Shenzhen, China"
+    advisor: "Prof. Qiang Li"
+    project: "DirectXa Hand — a high-DoF, fully-actuated dexterous hand for embodied AI"
+    summary: >-
+      Lead the kinematics optimization and the mechanical/electromechanical
+      integration of a 16-DoF direct-drive dexterous hand, from optimization
+      model to a fully assembled prototype demonstrated in public.
+    bullets:
+      - "**Metric-driven geometry optimization.** Built a parameterized kinematic model and physical-feasibility bounds for a direct-drive hand; defined manipulation-workspace volume and collision-free motion reachability as objectives, and optimised the hand topology and phalanx proportions with CMA-ES (IEEE ICCA 2026; Chinese invention patent). The framework was later extended to co-optimise in-hand rotation policies (submitted to ICRA 2027)."
+      - "**Structure and prototype engineering.** Translated the optimised geometry into a 16-DoF integrated-joint hand: internal electromechanical stacking, micro joint-module layout, assemblability, and cable routing. Manufactured core parts with CNC and metal 3D printing plus FDM shells; completed assembly, single-bus communication/power bring-up, and a dual-arm mobile-manipulator interface."
+      - "**Public demonstration.** Led the team representing SZTU at the China Hi-Tech Fair (CHTF) with a live hardware demo."
+    tags: ["Hardware", "Optimization", "Prototyping"]
+
+  - role: "Undergraduate Research Lead"
+    org: "Dexterous Robotics Lab, Shenzhen Technology University"
+    org_url: "https://www.sztu.edu.cn/"
+    date_start: "2024.11"
+    date_end: "2026.07"
+    location: "Shenzhen, China"
+    advisor: "Prof. Qiang Li"
+    project: "Multi-generation tactile dexterous hand: system integration and platform iteration"
+    summary: >-
+      Integrated tactile sensing into a 16-DoF hand and built the experimental
+      pipeline that turns grasp trials into a learning-ready dataset.
+    bullets:
+      - "**Full-hand piezoresistive sensing (CLAWAR 2025, co-first author).** Integrated flexible piezoresistive units and acquisition electronics over 15 contact regions (thumb, index, palm) into the 16-DoF hand; completed drive-control and sensing bring-up, and ran precision pinch and enveloping grasps on 18 daily and standard objects, collecting 1,400 multimodal grasp-stability trials for GNN training."
+      - "**620-unit FPC array platform (WRC SARA 2026, third author, Best Student Paper Finalist).** Supported the next-generation tactile hand; built and calibrated a high-fidelity URDF for MuJoCo tactile-unit spatial registration and sim-to-real experiments, and contributed to writing and revision."
+      - "**Fiber Bragg grating tactile packaging (early exploration).** Packaged transmission-mode FBG sensors in silicone fingertip pads and wrote the Python pipeline for spectral peak-shift acquisition and analysis; used the measurements to evaluate packaging difficulty and interrogation cost, which informed a change of technical route."
+    tags: ["Tactile sensing", "System integration", "MuJoCo"]
+
+  - role: "Undergraduate Core Member"
+    org: "Dexterous Robotics Lab, Shenzhen Technology University"
+    org_url: "https://www.sztu.edu.cn/"
+    date_start: "2024.05"
+    date_end: "2024.11"
+    location: "Shenzhen, China"
+    advisor: "Prof. Qiang Li"
+    project: "Direct-drive multi-finger hand: hardware reconstruction and kinematic modeling"
+    summary: >-
+      Rebuilt an open-source LEAP Hand architecture with domestic actuators and
+      delivered the kinematic and simulation baseline used by later projects.
+    bullets:
+      - "**Hardware reconstruction.** Selected domestic motors, redesigned structural parts, and independently completed mechanical assembly and low-level electrical bring-up of the full hand."
+      - "**Kinematics and simulation delivery.** Derived forward/inverse D-H models, analyzed the workspace, and built a high-accuracy URDF that became the team's standard simulation and hardware baseline for teleoperation experiments (IEEE IRAC 2024, co-first author)."
+    tags: ["Hardware", "Kinematics", "URDF"]
+
+  - role: "Undergraduate Core Member, New Talent Program"
+    org: "College of Future Technology, Shenzhen Technology University"
+    org_url: "https://www.sztu.edu.cn/"
+    date_start: "2023.01"
+    date_end: "2025.01"
+    location: "Shenzhen, China"
+    advisor: "Tingting Yuan, Zaian Deng"
+    project: "Side-polished fiber evanescent-field fluorescence biosensing platform for exosome detection"
+    summary: >-
+      An early, independent hardware project: from a bare optical fiber to a
+      working fluorescence detection chain.
+    bullets:
+      - "**Probe fabrication and functionalisation.** Built a side-polishing and characterization process from scratch, exposing the fiber core at micrometer precision, and coated/immobilised a fluorescent-protein-specific molecular layer on the probe."
+      - "**Optical detection chain.** Independently assembled the laser-excitation and weak-light spectrometer collection platform, and performed acquisition, calibration and background-noise analysis of evanescent-field fluorescence signals."
+    tags: ["Optics", "Biosensing", "Instrumentation"]
+
+honors:
+  - year: "2026"
+    title: "Best Student Paper Finalist"
+    issuer: "IEEE WRC Symposium on Advanced Robotics and Automation (WRC SARA)"
+    note: "Co-author"
+    level: "International"
+  - year: "2026"
+    title: "Second Prize, China International College Students' Innovation Competition"
+    issuer: "University level"
+    note: "Key member"
+    level: "University"
+  - year: "2026"
+    title: "\u201cNew Talent Scholar\u201d Honorary Title"
+    issuer: "College of Future Technology, Shenzhen Technology University"
+    note: ""
+    level: "University"
+  - year: "2025"
+    title: "Zhenxiong New Talent Scholarship"
+    issuer: "Shenzhen Technology University"
+    note: "Second Prize, Dean's Special Award, Third Prize (2024–2025)"
+    level: "University"
+  - year: "2025"
+    title: "Excellence Award, \u201cChallenge Cup\u201d & China International Innovation Competition"
+    issuer: "University level"
+    note: "Project lead"
+    level: "University"
+
+service:
+  - year: "2026"
+    title: "Live Demo Lead, China Hi-Tech Fair (CHTF)"
+    org: "Shenzhen Technology University"
+    summary: "Led the student team and presented the DirectXa hand to the public and industry visitors."
+  - year: "2025–2026"
+    title: "Team Lead, DirectXa Hand"
+    org: "Dexterous Robotics Lab"
+    summary: "Coordinated the student team through design reviews, prototype assembly, and the China Hi-Tech Fair live demo."
+  - year: "Open"
+    title: "Reviewing & Teaching"
+    org: "Available on request"
+    summary: "Happy to review in dexterous manipulation, robot hardware, and tactile sensing; interested in teaching assistantships."
+
+skills:
+  - group: "Mechanical design & fabrication"
+    items: ["SolidWorks", "Electromechanical stacking", "Design for assembly", "Engineering drawings", "URDF / MJCF", "FDM printing", "CNC & metal 3D printing"]
+  - group: "Robotics simulation"
+    items: ["MuJoCo", "ROS / ROS 2", "Gazebo", "RViz", "MATLAB / Simulink", "Robotics Toolbox"]
+  - group: "Programming"
+    items: ["Python", "C / C++", "MATLAB", "Git", "AI-assisted rapid prototyping"]
+  - group: "Electronics & instrumentation"
+    items: ["Altium Designer", "LCEDA", "STM32 / ESP32", "PCB bring-up", "Tactile sensor calibration", "Optical spectroscopy"]
+  - group: "Languages"
+    items: ["English — CET-6, academic writing & conference talks", "German — CGT-4 (College German Test, Band 4)", "Chinese — native"]
