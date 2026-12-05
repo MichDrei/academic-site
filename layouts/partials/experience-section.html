@@ -3,70 +3,40 @@
   <div class="container">
     <div class="section-head">
       <div>
-        <p class="eyebrow">04 — Background</p>
-        <h2 class="section-title">Experience &amp; Education</h2>
+        <p class="eyebrow">05 — Research experience</p>
+        <h2 class="section-title">Experience</h2>
       </div>
-      <a class="section-link" href="{{ "/cv/" | relURL }}">Full CV {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon icon-sm") }}</a>
+      <p class="section-note">Roles in the Dexterous Robotics Lab and collaborating groups.</p>
     </div>
 
-    <div class="experience-layout">
-      <div class="education-col">
-        <p class="mini-label">Education</p>
-        {{- range $cv.education }}
-        {{- $edu := . }}
-        <div class="education-card">
-          <p class="edu-dates">{{ .date_start }} — {{ .date_end }}</p>
-          <h3 class="edu-degree">{{ .degree }}</h3>
-          <p class="edu-org">
-            {{- with .org_url }}<a href="{{ . }}" target="_blank" rel="noopener">{{ $edu.org }}</a>{{ else }}{{ .org }}{{ end -}}
-          </p>
-          <p class="edu-location">{{ .location }}</p>
-          {{- with .extra }}<p class="edu-extra">{{ . }}</p>{{ end }}
-          {{- with .summary }}<p class="edu-summary">{{ . }}</p>{{ end }}
-          {{- with .tags }}
-          <ul class="chips chips--sm">{{ range . }}<li class="chip">{{ . }}</li>{{ end }}</ul>
-          {{- end }}
+    <ol class="timeline">
+      {{- range $cv.experience }}
+      {{- $job := . }}
+      <li class="timeline-item">
+        <span class="timeline-dot" aria-hidden="true"></span>
+        <div class="timeline-top">
+          <time class="timeline-date">{{ .date_start }} — {{ .date_end }}</time>
+          {{- with .location }}<span class="timeline-loc">{{ . }}</span>{{ end }}
         </div>
+        <h3 class="timeline-role">{{ .role }}</h3>
+        <p class="timeline-org">
+          {{- with .org_url }}<a href="{{ . }}" target="_blank" rel="noopener">{{ $job.org }}</a>{{ else }}{{ .org }}{{ end -}}
+          {{- with .advisor }} · advised by {{ . }}{{ end -}}
+        </p>
+        {{- with .project }}<p class="timeline-project">{{ . }}</p>{{ end }}
+        {{- with .summary }}<p class="timeline-summary">{{ . }}</p>{{ end }}
+        {{- with .bullets }}
+        <details class="exp-details">
+          <summary aria-label="Show details for {{ $job.role }}" title="Show details">
+            {{ partial "icon.html" (dict "name" "chevron-down" "class" "icon icon-sm") }}
+          </summary>
+          <ul class="timeline-bullets">
+            {{- range . }}<li>{{ . | markdownify }}</li>{{ end }}
+          </ul>
+        </details>
         {{- end }}
-
-        <div class="toolkit">
-          <p class="mini-label">Toolkit</p>
-          {{- range $cv.skills }}
-          <div class="skill-group">
-            <p class="skill-group-name">{{ .group }}</p>
-            <ul class="chips chips--sm">{{ range .items }}<li class="chip">{{ . }}</li>{{ end }}</ul>
-          </div>
-          {{- end }}
-        </div>
-      </div>
-
-      <div class="timeline-col">
-        <p class="mini-label">Research experience</p>
-        <ol class="timeline">
-          {{- range $cv.experience }}
-          {{- $job := . }}
-          <li class="timeline-item">
-            <span class="timeline-dot" aria-hidden="true"></span>
-            <div class="timeline-top">
-              <time class="timeline-date">{{ .date_start }} — {{ .date_end }}</time>
-              {{- with .location }}<span class="timeline-loc">{{ . }}</span>{{ end }}
-            </div>
-            <h3 class="timeline-role">{{ .role }}</h3>
-            <p class="timeline-org">
-              {{- with .org_url }}<a href="{{ . }}" target="_blank" rel="noopener">{{ $job.org }}</a>{{ else }}{{ .org }}{{ end -}}
-              {{- with .advisor }} · advised by {{ . }}{{ end -}}
-            </p>
-            {{- with .project }}<p class="timeline-project">{{ . }}</p>{{ end }}
-            {{- with .summary }}<p class="timeline-summary">{{ . }}</p>{{ end }}
-            {{- with .bullets }}
-            <ul class="timeline-bullets">
-              {{- range . }}<li>{{ . | markdownify }}</li>{{ end }}
-            </ul>
-            {{- end }}
-          </li>
-          {{- end }}
-        </ol>
-      </div>
-    </div>
+      </li>
+      {{- end }}
+    </ol>
   </div>
 </section>

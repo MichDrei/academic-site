@@ -12,12 +12,18 @@ main:
   - name: Projects
     url: "/#projects"
     weight: 40
+  - name: Education
+    url: "/#education"
+    weight: 45
   - name: Experience
     url: "/#experience"
     weight: 50
   - name: Honors
     url: "/#honors"
     weight: 60
+  - name: Blog
+    url: "/#blog"
+    weight: 65
   - name: CV
     url: "/cv/"
     weight: 70

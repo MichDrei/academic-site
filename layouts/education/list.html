@@ -1,0 +1,83 @@
+{{ define "main" }}
+{{- $cv := hugo.Data.cv -}}
+{{ partial "page-header.html" (dict
+  "kicker" "Academic background"
+  "title" "Education"
+  "lead" "Degree, research focus, coursework and the technical toolkit behind the projects."
+) }}
+
+<section class="section section--tight">
+  <div class="container">
+    {{- range $cv.education }}
+    {{- $edu := . }}
+    <article class="edu-detail" id="{{ .slug }}">
+      <div class="edu-detail-head">
+        {{- with .logo }}
+        <img class="edu-detail-logo" src="{{ . | relURL }}" alt="{{ $edu.org }} logo" width="96" height="96">
+        {{- end }}
+        <div class="edu-detail-title">
+          <h2>
+            {{- with .org_url }}<a href="{{ . }}" target="_blank" rel="noopener">{{ $edu.org }}</a>{{ else }}{{ .org }}{{ end -}}
+          </h2>
+          <p class="edu-detail-degree">{{ .degree }}</p>
+          <p class="edu-detail-meta">{{ .date_start }} – {{ .date_end }} · {{ .location }}</p>
+        </div>
+        {{- with .gpa }}<span class="edu-gpa">GPA {{ . }}</span>{{ end }}
+      </div>
+
+      <div class="edu-detail-grid">
+        <div class="edu-detail-main">
+          <h3 class="edu-h3">Research focus</h3>
+          <p class="edu-focus">{{ .focus }}</p>
+
+          {{- with .coursework }}
+          <h3 class="edu-h3">Relevant coursework</h3>
+          <ul class="edu-coursework">
+            {{- range . }}<li>{{ . }}</li>{{ end }}
+          </ul>
+          {{- end }}
+        </div>
+
+        <aside class="edu-aside">
+          <p class="mini-label">At a glance</p>
+          <dl class="aside-list">
+            <div><dt>Degree</dt><dd>B.Eng.</dd></div>
+            <div><dt>Dates</dt><dd>{{ .date_start }} – {{ .date_end }}</dd></div>
+            {{- with .gpa }}<div><dt>GPA</dt><dd>{{ . }}</dd></div>{{ end }}
+            <div><dt>Location</dt><dd>{{ .location }}</dd></div>
+          </dl>
+          {{- with .tags }}
+          <ul class="chips chips--sm">{{ range . }}<li class="chip">{{ . }}</li>{{ end }}</ul>
+          {{- end }}
+          <a class="btn btn--ghost" href="{{ "/projects/" | relURL }}">See projects {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon icon-sm") }}</a>
+        </aside>
+      </div>
+    </article>
+    {{- end }}
+
+    <section class="edu-toolkit">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Toolkit</p>
+          <h2 class="section-title">Technical skills</h2>
+        </div>
+        <p class="section-note">Tools I use across mechanism design, sensing and simulation.</p>
+      </div>
+      <div class="edu-skills-grid">
+        {{- range $cv.skills }}
+        <div class="edu-skill-group">
+          <h3>{{ .group }}</h3>
+          <ul class="chips chips--sm">{{ range .items }}<li class="chip">{{ . }}</li>{{ end }}</ul>
+        </div>
+        {{- end }}
+      </div>
+    </section>
+
+    <p class="section-footnote">
+      <a href="{{ "/#education" | relURL }}">{{ partial "icon.html" (dict "name" "arrow-left" "class" "icon icon-xs") }} Back to education</a>
+      · <a href="{{ "/#experience" | relURL }}">Research experience</a>
+      · <a href="{{ "/#service" | relURL }}">Service</a>
+    </p>
+  </div>
+</section>
+{{ end }}

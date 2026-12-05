@@ -19,8 +19,13 @@ advisor_url: ""
 email: "zhangzhenyuan51@outlook.com"
 location: "Shenzhen, China"
 
+# Two-layer avatar: the first image shows by default; hovering over (or
+# keyboard-focusing) the avatar cross-fades to the real photo. Remove
+# avatar_first to show the photo immediately.
 avatar: "uploads/avatar.jpg"
-avatar_alt: "Portrait placeholder with the initials ZZ"
+avatar_alt: "Portrait of Zhenyuan Zhang in graduation gown"
+avatar_first: "uploads/avatar-first-layer.jpg"
+avatar_first_alt: "Pixel-art portrait of Zhenyuan Zhang with the Marina Bay skyline"
 
 # Two short paragraphs work best. Markdown is supported.
 bio: |
@@ -38,7 +43,8 @@ bio: |
 interests:
   - Dexterous manipulation
   - Robotic hand design
-  - Tactile sensing
+  - Mechanical design
+  - Embedded systems
   - Sim-to-real transfer
   - Embodied AI
 
@@ -54,16 +60,14 @@ links:
   - icon: "mail"
     label: "Email"
     url: "mailto:zhangzhenyuan51@outlook.com"
-  - icon: "scholar"
-    label: "Google Scholar"
-    url: "https://scholar.google.com/"          # TODO: your Scholar profile
   - icon: "github"
     label: "GitHub"
-    url: "https://github.com/"                  # TODO: your GitHub profile
-  - icon: "orcid"
-    label: "ORCID"
-    url: "https://orcid.org/"                   # TODO: your ORCID iD
-  - icon: "linkedin"
-    label: "LinkedIn"
-    url: "https://www.linkedin.com/"            # TODO: your LinkedIn profile
+    url: "https://github.com/MichDrei"
+  - icon: "researchgate"
+    label: "ResearchGate"
+    url: "https://www.researchgate.net/profile/Zhenyuan-Zhang-10"
+  # Add Google Scholar when a profile exists:
+  # - icon: "scholar"
+  #   label: "Google Scholar"
+  #   url: "https://scholar.google.com/citations?user=..."
 ---

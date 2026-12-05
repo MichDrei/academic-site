@@ -5,16 +5,25 @@
 # ─────────────────────────────────────────────────────────────────────────────
 
 education:
-  - degree: "B.Eng. in Electronic Science and Technology"
+  - slug: "sztu"
+    university_short: "SZTU"
+    logo: "images/education/sztu.png"
+    degree: "B.Eng. in Electronic Science and Technology"
     org: "Shenzhen Technology University"
     org_url: "https://www.sztu.edu.cn/"
     date_start: "2022.09"
     date_end: "2026.07"
     location: "Shenzhen, China"
-    extra: "GPA 3.7 / 4.5"
-    summary: >-
-      Coursework: Robotics (A+), Microcontrollers and Embedded Systems (A),
-      Digital Circuits (A), Materials Science and Engineering (A).
+    gpa: "3.7 / 4.5"
+    focus: >-
+      Dexterous robotic hands, tactile sensing and embodied manipulation.
+      Undergraduate research in the Dexterous Robotics Lab, advised by
+      Prof. Qiang Li.
+    coursework:
+      - "Robotics (A+)"
+      - "Microcontrollers and Embedded Systems (A)"
+      - "Digital Circuits (A)"
+      - "Materials Science and Engineering (A)"
     tags: ["Robotics", "Embedded systems", "Mechatronics"]
 
 experience:
@@ -70,7 +79,7 @@ experience:
     tags: ["Hardware", "Kinematics", "URDF"]
 
   - role: "Undergraduate Core Member, New Talent Program"
-    org: "College of Future Technology, Shenzhen Technology University"
+    org: "Future Technology School, Shenzhen Technology University"
     org_url: "https://www.sztu.edu.cn/"
     date_start: "2023.01"
     date_end: "2025.01"
@@ -98,7 +107,7 @@ honors:
     level: "University"
   - year: "2026"
     title: "\u201cNew Talent Scholar\u201d Honorary Title"
-    issuer: "College of Future Technology, Shenzhen Technology University"
+    issuer: "Future Technology School, Shenzhen Technology University"
     note: ""
     level: "University"
   - year: "2025"

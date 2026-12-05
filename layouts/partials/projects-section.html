@@ -1,5 +1,5 @@
-{{- $projects := sort (where site.RegularPages "Section" "projects") "Date" "desc" -}}
-{{- $filterTags := slice "Hardware" "Simulation" "Embedded" -}}
+{{- $projects := sort (where site.RegularPages "Section" "projects") "Params.weight" "asc" -}}
+{{- $filterTags := slice "Hardware" "Simulation" "Embedded" "Software" -}}
 <section class="section" id="projects">
   <div class="container">
     <div class="section-head">
@@ -7,7 +7,7 @@
         <p class="eyebrow">03 — Engineering portfolio</p>
         <h2 class="section-title">Projects</h2>
       </div>
-      <p class="section-note">Hardware built, sensors integrated, systems modelled.</p>
+      <p class="section-note">Hardware, sensing systems and software I have built.</p>
     </div>
 
     <div class="filter-bar" role="group" aria-label="Filter projects">

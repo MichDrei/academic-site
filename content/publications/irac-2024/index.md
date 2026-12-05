@@ -1,6 +1,6 @@
 ---
 title: "Designing of a Dexterous Hand and Performance Evaluation Based on Teleoperation"
-date: 2024-11-22
+date: 2024-11-29
 year: 2024
 authors:
   - "S. Huang*"
@@ -13,31 +13,34 @@ venue: "2024 International Conference on Intelligent Robotics and Automatic Cont
 venue_short: "IEEE IRAC 2024"
 venue_type: "Conference"
 pages: "pp. 169–172"
-location: "IEEE"
+location: "Guangzhou, China"
+publisher: "IEEE"
 featured: true
 equal_contribution: true
 award: ""
-image: "images/publications/irac-2024.svg"
-image_alt: "Schematic of a teleoperated dexterous hand with master and slave kinematic chains"
+image: "images/publications/irac-2024-cover.webp"
+image_alt: "Dexterous hand hardware and teleoperation pipeline with gesture-retargeting experiments"
 abstract: >-
-  This paper presents the mechanical design of a multi-finger dexterous hand and
-  evaluates its manipulation performance through teleoperation. We describe the
-  hand's kinematic model and workspace, and use a teleoperation setup to assess
-  how faithfully the hand reproduces operator motions.
-links: []
-# Add real links when available — they render automatically as buttons:
-# links:
-#   - name: "Paper"
-#     url: "https://doi.org/..."
-#   - name: "Code"
-#     url: "https://github.com/..."
+  We present the design and teleoperation-based evaluation of a dexterous robotic
+  hand with four fully actuated fingers and 16 degrees of freedom. A dedicated
+  motor drives each joint, and an innovative joint-distribution structure improves
+  flexibility and grasping capability. Real-world experiments show that the
+  hand-pose retargeting pipeline translates human gestures into precise hand
+  movements.
+links:
+  - name: "Paper"
+    url: "/papers/irac-2024-dexterous-hand-teleoperation.pdf"
+  - name: "DOI"
+    url: "https://doi.org/10.1109/IRAC63143.2024.10871387"
 bibtex: |
   @inproceedings{huang2024designing,
     title     = {Designing of a Dexterous Hand and Performance Evaluation Based on Teleoperation},
-    author    = {Huang, S. and Zhang, Z. and Chen, M. and Wu, Z. and Li, Q. and Ming, Z.},
+    author    = {Huang, Shukun and Zhang, Zhenyuan and Chen, Mingqi and Wu, Zhaoyang and Li, Qiang and Ming, Zhong},
     booktitle = {2024 International Conference on Intelligent Robotics and Automatic Control (IRAC)},
     pages     = {169--172},
     year      = {2024},
-    publisher = {IEEE}
+    publisher = {IEEE},
+    doi       = {10.1109/IRAC63143.2024.10871387},
+    note      = {S. Huang and Z. Zhang contributed equally.}
   }
 ---

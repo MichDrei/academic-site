@@ -2,10 +2,20 @@
 {{- $pub := . -}}
 {{- $isMe := "Z. Zhang" -}}
 {{- $scholar := printf "https://scholar.google.com/scholar?q=%s" ($pub.Title | urlquery) -}}
+{{- $homeImage := $pub.Params.image_home | default $pub.Params.image -}}
+{{- $homeWebp := $pub.Params.image_home_webp -}}
+{{- $homeAlt := $pub.Params.image_home_alt | default $pub.Params.image_alt | default $pub.Title -}}
 <article class="pub-card" id="pub-{{ $pub.File.ContentBaseName }}">
   <a class="pub-figure" href="{{ $pub.RelPermalink }}" aria-label="Open {{ $pub.Title }}">
-    {{- with $pub.Params.image }}
-      <img src="{{ . | relURL }}" alt="{{ $pub.Params.image_alt | default $pub.Title }}" width="640" height="360" loading="lazy" decoding="async">
+    {{- with $homeImage }}
+      {{- if $homeWebp }}
+      <picture>
+        <source srcset="{{ $homeWebp | relURL }}" type="image/webp">
+        <img src="{{ . | relURL }}" alt="{{ $homeAlt }}" loading="lazy" decoding="async">
+      </picture>
+      {{- else }}
+      <img src="{{ . | relURL }}" alt="{{ $homeAlt }}" loading="lazy" decoding="async">
+      {{- end }}
     {{- else }}
       <span class="pub-figure-fallback">{{ partial "icon.html" (dict "name" "document" "class" "icon") }}</span>
     {{- end }}
@@ -39,10 +49,16 @@
           {{- $link := . }}
           {{- with .url }}
           <a class="chip-btn" href="{{ . }}" {{ if not (hasPrefix . "/") }}target="_blank" rel="noopener"{{ end }}>
-            {{ partial "icon.html" (dict "name" "link" "class" "icon icon-xs") }} {{ $link.name | default "Link" }}
+            {{ if eq $link.name "Paper" }}{{ partial "icon.html" (dict "name" "document" "class" "icon icon-xs") }}{{ else }}{{ partial "icon.html" (dict "name" "link" "class" "icon icon-xs") }}{{ end }}
+            {{ $link.name | default "Link" }}
           </a>
           {{- end }}
         {{- end }}
+      {{- end }}
+      {{- with $pub.Params.video }}
+      <a class="chip-btn" href="{{ . }}" target="_blank" rel="noopener">
+        {{ partial "icon.html" (dict "name" "video" "class" "icon icon-xs") }} {{ $pub.Params.video_label | default "Video" }}
+      </a>
       {{- end }}
       <a class="chip-btn" href="{{ $scholar }}" target="_blank" rel="noopener">
         {{ partial "icon.html" (dict "name" "scholar" "class" "icon icon-xs") }} Scholar

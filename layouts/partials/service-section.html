@@ -1,0 +1,23 @@
+{{- $cv := hugo.Data.cv -}}
+<section class="section" id="service">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">06 — Service &amp; leadership</p>
+        <h2 class="section-title">Service</h2>
+      </div>
+      <p class="section-note">Selected service, team leadership and teaching-related work.</p>
+    </div>
+
+    <div class="service-grid">
+      {{- range $cv.service }}
+      <article class="service-card">
+        <span class="service-card-year">{{ .year }}</span>
+        <h3 class="service-card-title">{{ .title }}</h3>
+        <p class="service-card-org">{{ .org }}</p>
+        <p class="service-card-summary">{{ .summary }}</p>
+      </article>
+      {{- end }}
+    </div>
+  </div>
+</section>

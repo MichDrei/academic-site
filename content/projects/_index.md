@@ -1,4 +1,4 @@
 ---
 title: "Projects"
-description: "Hardware, sensing and simulation projects by Zhenyuan Zhang."
+description: "Hardware, tactile sensing systems and software projects by Zhenyuan Zhang."
 ---

@@ -1,0 +1,33 @@
+{{- $posts := where site.RegularPages "Section" "blog" -}}
+<section class="section" id="blog">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">08 — Notes</p>
+        <h2 class="section-title">Blog</h2>
+      </div>
+      <a class="section-link" href="{{ "/blog/" | relURL }}">All posts {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon icon-sm") }}</a>
+    </div>
+
+    {{- if gt (len $posts) 0 }}
+    <div class="blog-grid">
+      {{- range first 3 $posts.ByDate.Reverse }}
+      <article class="blog-card">
+        <time class="blog-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+        <h3 class="blog-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        <p class="blog-summary">{{ .Summary | plainify | truncate 160 }}</p>
+        <a class="blog-more" href="{{ .RelPermalink }}">Read note {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon icon-xs") }}</a>
+      </article>
+      {{- end }}
+    </div>
+    {{- else }}
+    <div class="blog-coming">
+      <div>
+        <p class="blog-coming-kicker">Coming soon</p>
+        <p class="blog-coming-text">Notes on dexterous hands, tactile sensing, hardware experiments and the gap between simulation and reality.</p>
+      </div>
+      <span class="blog-coming-icon" aria-hidden="true">{{ partial "icon.html" (dict "name" "book" "class" "icon") }}</span>
+    </div>
+    {{- end }}
+  </div>
+</section>

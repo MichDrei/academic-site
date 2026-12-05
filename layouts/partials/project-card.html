@@ -16,7 +16,6 @@
     <h3 class="project-title"><a href="{{ $project.RelPermalink }}">{{ $project.Title }}</a></h3>
     <p class="project-summary">{{ $project.RawSummary }}</p>
     <div class="project-foot">
-      <span class="project-time">{{ $project.Params.timeframe }}</span>
       <span class="project-arrow" aria-hidden="true">{{ partial "icon.html" (dict "name" "arrow-up-right" "class" "icon icon-sm") }}</span>
     </div>
   </div>

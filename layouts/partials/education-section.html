@@ -1,0 +1,33 @@
+{{- $cv := hugo.Data.cv -}}
+<section class="section" id="education">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">04 — Academic background</p>
+        <h2 class="section-title">Education</h2>
+      </div>
+      <a class="section-link" href="{{ "/education/" | relURL }}">Education details {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon icon-sm") }}</a>
+    </div>
+
+    <div class="edu-rows">
+      {{- range $cv.education }}
+      {{- $edu := . }}
+      <a class="edu-row" href="{{ "/education/" | relURL }}#{{ .slug }}">
+        <span class="edu-row-logo">
+          {{- with .logo }}
+          <img src="{{ . | relURL }}" alt="{{ $edu.org }} logo" width="96" height="96" loading="lazy">
+          {{- else }}
+          {{ partial "icon.html" (dict "name" "building" "class" "icon") }}
+          {{- end }}
+        </span>
+        <span class="edu-row-body">
+          <span class="edu-row-school">{{ .org }}</span>
+          <span class="edu-row-degree">{{ .degree }}</span>
+        </span>
+        <span class="edu-row-date">{{ .date_start }} – {{ .date_end }}</span>
+        <span class="edu-row-arrow" aria-hidden="true">{{ partial "icon.html" (dict "name" "arrow-right" "class" "icon icon-sm") }}</span>
+      </a>
+      {{- end }}
+    </div>
+  </div>
+</section>

@@ -11,3 +11,15 @@ data/cv_meta.yaml
 Thumbs.db
 .vscode/
 .idea/
+
+# Raw source media — optimised/cropped copies live in static/images/ and static/papers/
+/论文封面/
+/珠海报告/
+/ICCA 2026/
+/CLAWAR 2025/
+/力触觉大会/
+/高交会图片/
+/WRC视频.mp4
+/SZTU-logo.png
+/头像.jpg
+/头像第一层.jpg

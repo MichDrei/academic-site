@@ -71,18 +71,25 @@ hugo --minify
 │   ├── authors/admin/_index.md      # ← your profile, bio, links
 │   ├── publications/<slug>/index.md # ← one folder per paper
 │   ├── projects/<slug>/index.md     # ← one folder per project
+│   ├── education/_index.md          # education detail page
+│   ├── blog/_index.md               # blog index (Coming soon)
 │   └── cv/_index.md                 # CV page
 ├── data/
 │   ├── cv.yaml            # education, experience, honors, service, skills
 │   ├── news.yaml          # news feed (newest first)
-│   ├── patents.yaml       # patent applications in the publication archive
-│   └── facts.yaml         # the four numbers under the hero
+│   ├── talks.yaml         # talks, posters and live demos
+│   └── patents.yaml       # patent applications in the publication archive
 ├── layouts/               # Hugo templates (no theme dependency)
 ├── assets/css/main.css    # design tokens + all styles
 ├── assets/js/main.js      # theme toggle, menu, filters, BibTeX copy
 ├── static/
 │   ├── uploads/CV.pdf     # ← single source of truth for the CV
-│   ├── uploads/avatar.jpg # ← replace with your photo
+│   ├── uploads/avatar.jpg # ← real photo, revealed on hover
+│   ├── uploads/avatar-first-layer.jpg # ← image shown until hover
+│   ├── papers/            # author PDFs and poster PDFs
+│   ├── videos/            # self-hosted paper demo videos (MP4)
+│   ├── citations/         # combined BibTeX (.bib) for LaTeX
+│   ├── images/talks/      # talk / poster / volunteer photos
 │   ├── images/            # publication & project figures, OG card
 │   ├── fonts/             # self-hosted Inter / Newsreader / JetBrains Mono
 │   ├── js/cv-viewer.js    # PDF.js CV preview
@@ -98,9 +105,13 @@ hugo --minify
 ### 3.1 Replace the avatar
 
 1. Put your photo at `static/uploads/avatar.jpg` (square, ≥ 600 × 600 px).
-2. If you prefer `.jpg`, also update `avatar:` in
+2. The site starts with `static/uploads/avatar-first-layer.jpg` and cross-fades
+   to the real photo when the avatar is hovered (or keyboard-focused). Replace
+   that file to change the “first layer”, or remove `avatar_first:` from
+   `content/authors/admin/_index.md` to show the photo immediately.
+3. If you use a different extension, also update `avatar:` / `avatar_first:` in
    `content/authors/admin/_index.md`.
-3. Adjust the focal point by cropping the image before uploading — the site uses
+4. Adjust the focal point by cropping the image before uploading — the site uses
    a circular crop.
 
 ### 3.2 Edit the hero / biography / links
@@ -111,9 +122,9 @@ Open `content/authors/admin/_index.md`:
 - `bio` — Markdown, two short paragraphs work best
 - `interests` — the chips under the bio
 - `status` — the “Open to Ph.D. opportunities” card
-- `links` — email / Scholar / GitHub / ORCID / LinkedIn. **Replace the
-  placeholder URLs** (`https://scholar.google.com/`, `https://github.com/`, …)
-  with your profiles. Leave a URL empty to hide that icon.
+- `links` — Email / GitHub / ResearchGate. Add Google Scholar, ORCID or
+  LinkedIn only once a real profile URL exists; leaving an entry out hides the
+  icon completely.
 
 ### 3.3 Add a publication
 
@@ -143,6 +154,8 @@ abstract: >-
   Two or three sentences describing the contribution.
 links:
   - name: "Paper"
+    url: "/papers/my-paper-2027.pdf"      # local PDF in static/papers/
+  - name: "DOI"
     url: "https://doi.org/..."
   - name: "Code"
     url: "https://github.com/..."
@@ -158,11 +171,42 @@ bibtex: |
 
 Notes
 
-- Images live in `static/images/publications/`. A 16:9 SVG/PNG/JPG is ideal.
+- Images live in `static/images/publications/`. `image:` is the cover used on
+  the paper page and the home card.
+- For an animated home card, set `image_home:` (GIF fallback) and
+  `image_home_webp:` (animated WebP, preferred by modern browsers). The home
+  card uses `image_home`; the detail page always uses `image`.
+- `video:` / `video_label:` add an optional video button (e.g. a Bilibili URL).
+- `bilibili:` accepts the BV id only (e.g. `BV1WvCwzuEQR`) and embeds the
+  Bilibili player on the paper page.
+- `video_file:` (e.g. `/videos/paper-demo.mp4`) takes precedence over the
+  Bilibili embed and renders a self-hosted HTML5 player. `video_poster:` is
+  optional; the paper cover is used as the poster by default.
 - `equal_contribution: true` adds the `* equal contribution` note.
 - `award: "Best Paper Award"` adds an amber badge.
 - `featured: false` keeps it in the full list at `/publications/` but off the home page.
-- The **BibTeX** and **Scholar** buttons are generated automatically.
+- The **BibTeX**, **Paper**, **DOI** and **Scholar** buttons are generated automatically.
+- PDFs live in `static/papers/`; use an absolute site path such as
+  `/papers/my-paper-2027.pdf` in `links`.
+- Only upload PDFs you have the right to redistribute. If the publisher does not
+  allow it, use the DOI link instead of a local PDF.
+
+### 3.3b The LaTeX / BibTeX file
+
+There are two layers of citation data:
+
+1. **Per-paper `bibtex:`** in each `content/publications/<slug>/index.md` — this
+   is what the **BibTeX** button on the site copies.
+2. **One combined file** for LaTeX users:
+   `static/citations/zhenyuan-zhang.bib`. It is linked from
+   `/publications/` as **Download BibTeX (.bib)** and from every paper page.
+
+When you add a paper, update both. You can then cite everything in LaTeX with:
+
+```latex
+\bibliographystyle{IEEEtran}
+\bibliography{zhenyuan-zhang}
+```
 
 ### 3.4 Add a project
 
@@ -177,10 +221,10 @@ mkdir content/projects/my-project
 title: "My Project"
 subtitle: "One-line subtitle"
 date: 2027-01-10
+weight: 60                       # order on the page: lower first
 summary: "Short card summary (2–3 lines)."
-tags: ["Hardware", "Embedded"]   # filters: Hardware / Simulation / Embedded
+tags: ["Hardware", "Embedded"]   # filters: Hardware / Simulation / Embedded / Software
 status: "Ongoing"
-timeframe: "2026.09 – present"
 role: "Your role"
 cover: "images/projects/my-project.svg"
 cover_alt: "Figure description"
@@ -236,6 +280,43 @@ For a GIF, just use normal Markdown and keep it under ~5 MB:
 ```markdown
 ![Grasp sequence](/images/projects/demo.gif)
 ```
+
+### 3.4d Add a talk or presentation
+
+Edit `data/talks.yaml`; the entry appears in the right-hand “Talks &
+presentations” panel under Honors:
+
+```yaml
+- kind: "talk"           # talk → Talks panel; service → Conference service
+  date: "2026.08.19"
+  title: "Paper or talk title"
+  title_en: ""           # optional English translation under a Chinese title
+  event: "IEEE WRC SARA 2026"
+  location: "Beijing, China"
+  type: "Oral"           # Invited talk · Oral · Poster + flash talk · Volunteer
+  role: "Presenter"
+  summary: ""            # optional longer description
+  note: ""               # optional one-line note
+  url: "/publications/..."   # optional paper / slides / recording
+  link_label: "Paper"    # label for the link above
+  poster: "/papers/posters/my-poster.pdf"      # optional
+  poster_label: "Poster PDF"
+  programme: "/papers/posters/my-programme.pdf" # optional
+  programme_label: "Forum programme"
+  image_alt: "Description of the cover photo"
+  images:                 # first image = cover; the rest open in a gallery
+    - "images/talks/my-talk/01.jpg"
+    - "images/talks/my-talk/02.jpg"
+```
+
+For a poster, use `type: "Poster + flash talk"` and describe who gave the
+oral part in `role`. For volunteer work, use `kind: "service"`; it is rendered
+in a separate **Conference service** block.
+
+Talk photos go in `static/images/talks/`. The first image in `images:` is the
+cover; if there is more than one, a native **“N photos”** disclosure opens a
+thumbnail grid (no JavaScript). Poster PDFs go in `static/papers/posters/`.
+Images are optimised to max 1200 px / JPEG quality 80 for fast loading.
 
 ### 3.5 Update the news feed
 
@@ -323,8 +404,9 @@ two theme blocks to re-skin the whole site.
 ## 5. Content provenance
 
 All text in this repository was derived from Zhenyuan Zhang's CV. A few links
-are intentionally placeholders (Google Scholar, GitHub, ORCID, LinkedIn) and
-must be replaced before publishing. The `Fall 2027` status line is a default —
+are intentionally omitted (Google Scholar, ORCID, LinkedIn) because no profile
+URLs were available; GitHub and ResearchGate point to the real profiles. The
+`Fall 2027` status line is a default —
 edit it in `content/authors/admin/_index.md`.
 
 The resume PDF in `static/uploads/CV.pdf` is the Chinese CV supplied at build

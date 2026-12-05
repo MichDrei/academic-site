@@ -12,7 +12,6 @@ venue: "Submitted to the 2027 IEEE International Conference on Robotics and Auto
 venue_short: "Under review · ICRA 2027"
 venue_type: "Under review"
 pages: ""
-location: "Manuscript submitted"
 featured: false
 equal_contribution: false
 award: ""

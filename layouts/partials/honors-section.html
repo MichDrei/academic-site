@@ -1,12 +1,15 @@
 {{- $cv := hugo.Data.cv -}}
+{{- $allTalks := hugo.Data.talks | default slice -}}
+{{- $talks := where $allTalks "kind" "ne" "service" -}}
+{{- $service := where $allTalks "kind" "eq" "service" -}}
 <section class="section" id="honors">
   <div class="container">
     <div class="section-head">
       <div>
-        <p class="eyebrow">05 — Recognition &amp; community</p>
-        <h2 class="section-title">Honors &amp; Service</h2>
+        <p class="eyebrow">07 — Recognition &amp; presentations</p>
+        <h2 class="section-title">Honors &amp; Talks</h2>
       </div>
-      <p class="section-note">Selected awards, and ways I contribute to the lab community.</p>
+      <p class="section-note">Selected awards, and talks, posters or demonstrations I have given.</p>
     </div>
 
     <div class="two-col">
@@ -31,21 +34,27 @@
 
       <div class="panel">
         <div class="panel-head">
-          <h3 class="panel-title">{{ partial "icon.html" (dict "name" "book" "class" "icon icon-sm") }} Academic service</h3>
-          <span class="panel-count">{{ len $cv.service }}</span>
+          <h3 class="panel-title">{{ partial "icon.html" (dict "name" "mic" "class" "icon icon-sm") }} Talks &amp; presentations</h3>
+          <span class="panel-count">{{ len $talks }}</span>
         </div>
-        <ul class="service-list">
-          {{- range $cv.service }}
-          <li class="service-item">
-            <span class="honor-year">{{ .year }}</span>
-            <div>
-              <p class="honor-title">{{ .title }}</p>
-              <p class="honor-issuer">{{ .org }}</p>
-              <p class="service-summary">{{ .summary }}</p>
-            </div>
-          </li>
+        {{- if gt (len $talks) 0 }}
+        <div class="talk-list">
+          {{- range $talks }}
+            {{ partial "talk-item.html" (dict "talk" . "service" false) }}
           {{- end }}
-        </ul>
+        </div>
+        {{- else }}
+        <p class="panel-empty">Conference talks, posters and seminar slides will be listed here.</p>
+        {{- end }}
+
+        {{- with $service }}
+        <div class="talk-service">
+          <p class="mini-label">Conference service</p>
+          {{- range . }}
+            {{ partial "talk-item.html" (dict "talk" . "service" true) }}
+          {{- end }}
+        </div>
+        {{- end }}
       </div>
     </div>
   </div>

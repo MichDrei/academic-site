@@ -37,15 +37,63 @@
           <p class="detail-abstract">{{ .Params.abstract }}</p>
         </section>
 
+        {{- with .Params.bilibili }}
+        <section class="detail-section paper-video">
+          <h2 class="detail-h2">Video</h2>
+          <div class="bili-player">
+            {{- if $.Params.video_file }}
+            <video controls preload="metadata" playsinline
+              {{- with $.Params.video_poster }} poster="{{ . | relURL }}"{{ else }}{{ with $.Params.image }} poster="{{ . | relURL }}"{{ end }}{{ end }}>
+              <source src="{{ $.Params.video_file | relURL }}" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+            {{- else }}
+            <iframe
+              src="https://player.bilibili.com/player.html?bvid={{ . }}&amp;page=1&amp;high_quality=1&amp;danmaku=0"
+              title="Bilibili video for {{ $.Title }}"
+              loading="lazy"
+              scrolling="no"
+              frameborder="0"
+              allow="autoplay; fullscreen; picture-in-picture"
+              allowfullscreen="true"
+              referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            {{- end }}
+          </div>
+          <p class="video-caption">
+            {{- if $.Params.video_file }}
+            Local copy, hosted on this site.
+            {{- else }}
+            If the player does not load,
+            <a href="{{ $.Params.video }}" target="_blank" rel="noopener">watch it on Bilibili</a>.
+            {{- end }}
+          </p>
+        </section>
+        {{- end }}
+
         <section class="detail-section">
           <h2 class="detail-h2">Cite this work</h2>
           {{ partial "bibtex.html" . }}
         </section>
 
         <div class="detail-actions">
+          {{- range .Params.links }}
+            {{- $link := . }}
+            {{- with .url }}
+            <a class="btn btn--ghost" href="{{ . }}" {{ if not (hasPrefix . "/") }}target="_blank" rel="noopener"{{ end }}>
+              {{- if eq $link.name "Paper" }}{{ partial "icon.html" (dict "name" "document" "class" "icon icon-sm") }}{{ else }}{{ partial "icon.html" (dict "name" "link" "class" "icon icon-sm") }}{{ end }}
+              {{ $link.name }}
+            </a>
+            {{- end }}
+          {{- end }}
+          {{- with .Params.video }}
+          <a class="btn btn--primary" href="{{ . }}" target="_blank" rel="noopener">
+            {{ partial "icon.html" (dict "name" "video" "class" "icon icon-sm") }} {{ $.Params.video_label | default "Watch video" }}
+          </a>
+          {{- end }}
           <a class="btn btn--primary" href="https://scholar.google.com/scholar?q={{ .Title | urlquery }}" target="_blank" rel="noopener">
             {{ partial "icon.html" (dict "name" "scholar" "class" "icon icon-sm") }} Find on Google Scholar
           </a>
+          <a class="btn btn--ghost" href="{{ "citations/zhenyuan-zhang.bib" | relURL }}" download>Download .bib</a>
           <a class="btn btn--ghost" href="{{ "/publications/" | relURL }}">{{ partial "icon.html" (dict "name" "arrow-left" "class" "icon icon-sm") }} All publications</a>
         </div>
       </div>
@@ -57,7 +105,8 @@
             <div><dt>Type</dt><dd>{{ .Params.venue_type | default "Conference" }}</dd></div>
             <div><dt>Year</dt><dd>{{ .Params.year }}</dd></div>
             {{- with .Params.pages }}<div><dt>Pages</dt><dd>{{ . }}</dd></div>{{ end }}
-            {{- with .Params.location }}<div><dt>Published by</dt><dd>{{ . }}</dd></div>{{ end }}
+            {{- with .Params.location }}<div><dt>Location</dt><dd>{{ . }}</dd></div>{{ end }}
+            {{- with .Params.publisher }}<div><dt>Publisher</dt><dd>{{ . }}</dd></div>{{ end }}
           </dl>
           {{- with .Params.links }}
           <div class="aside-links">

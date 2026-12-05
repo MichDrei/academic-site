@@ -1,0 +1,91 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  TALKS, POSTERS & CONFERENCE SERVICE
+#  `kind: talk` renders under “Talks & presentations”.
+#  `kind: service` renders under “Conference service”.
+#  `type`: Invited talk · Oral · Poster + flash talk · Volunteer
+#  Images live in static/images/talks/; the first image is used as the cover.
+# ─────────────────────────────────────────────────────────────────────────────
+
+- kind: "talk"
+  date: "2026.11"
+  title: "Dexterous Hands and Manipulation at China Hi-Tech Fair 2026"
+  event: "The 28th China Hi-Tech Fair (CHTF 2026)"
+  location: "Shenzhen, China"
+  type: "Live demo"
+  role: "Team lead · live demo"
+  summary: "The team presented the lab's dexterous-hand and manipulation results at the SZTU booth, with a live teleoperation demo that drew a continuous crowd of visitors."
+  note: "26–28 November 2026 · SZTU booth"
+  image_alt: "Zhenyuan Zhang giving a VR teleoperation demo at the SZTU booth, China Hi-Tech Fair 2026"
+  images:
+    - "images/talks/chtf-2026/01-teleoperation-demo.jpg"
+    - "images/talks/chtf-2026/02-team-sztu-booth.jpg"
+    - "images/talks/chtf-2026/03-team-exhibit.jpg"
+    - "images/talks/chtf-2026/04-exhibit-robot.jpg"
+    - "images/talks/chtf-2026/05-exhibit-hand.jpg"
+    - "images/talks/chtf-2026/06-hand-prototype.jpg"
+    - "images/talks/chtf-2026/07-hand-render.jpg"
+
+- kind: "talk"
+  date: "2026.08.03"
+  title: "面向具身智能的直驱灵巧手：几何参数的系统化优化方法"
+  title_en: "Direct-Drive Dexterous Hands for Embodied AI: A Systematic Optimization Method for Geometric Parameters"
+  event: "Guangdong–Hong Kong–Macao University Electromagnetics Forum"
+  location: "Zhuhai, China"
+  type: "Invited talk"
+  role: "Invited speaker"
+  url: ""
+  image_alt: "Zhenyuan Zhang giving an invited talk at the Guangdong–Hong Kong–Macao University Electromagnetics Forum"
+  images:
+    - "images/talks/zhuhai-2026/01-invited-talk.jpg"
+    - "images/talks/zhuhai-2026/02-link-geometry-slide.jpg"
+    - "images/talks/zhuhai-2026/03-design-parameters-slide.jpg"
+    - "images/talks/zhuhai-2026/04-invited-speaker.jpg"
+    - "images/talks/zhuhai-2026/05-forum-group.jpg"
+
+- kind: "talk"
+  date: "2026.06.19"
+  title: "A Two-Stage Optimization Framework for Designing Direct-Drive Dexterous Robotic Hands"
+  event: "IEEE ICCA 2026"
+  location: "Almaty, Kazakhstan"
+  type: "Oral"
+  role: "Presenter"
+  url: "/publications/icca-2026/"
+  link_label: "Paper"
+  image_alt: "Zhenyuan Zhang presenting at IEEE ICCA 2026 in Almaty"
+  images:
+    - "images/talks/icca-2026/01-oral-presentation.jpg"
+    - "images/talks/icca-2026/02-conference-portrait.jpg"
+
+- kind: "talk"
+  date: "2025.04.20"
+  title: "A Multi-fingered Dexterous Hand with Whole-hand Tactile Perception"
+  event: "2025 China Force/Tactile Technology and Application Conference — Youth Forum"
+  location: "Nanchang, China"
+  type: "Poster + flash talk"
+  role: "Poster presenter · oral by co-author"
+  note: "Poster selected for the Youth Forum"
+  image_alt: "Zhenyuan Zhang with his poster at the 2025 China Force/Tactile Technology and Application Conference"
+  poster: "/papers/posters/force-tactile-2025-poster.pdf"
+  poster_label: "Poster PDF"
+  programme: "/papers/posters/force-tactile-2025-program.pdf"
+  programme_label: "Forum programme"
+  images:
+    - "images/talks/force-tactile-2025/01-poster-session.jpg"
+    - "images/talks/force-tactile-2025/02-poster-slide.jpg"
+    - "images/talks/force-tactile-2025/03-conference-group.jpg"
+
+- kind: "service"
+  date: "2025.09.07"
+  title: "Dexterous Hand Development with Full-Hand Tactile Perception and Learning-Based Grasp Stability Assessment"
+  event: "CLAWAR 2025"
+  location: "Shenzhen, China"
+  type: "Volunteer"
+  role: "Volunteer · paper oral by co-author"
+  url: "/publications/clawar-2025/"
+  link_label: "Paper"
+  image_alt: "Zhenyuan Zhang with the CLAWAR 2025 conference group in Shenzhen"
+  images:
+    - "images/talks/clawar-2025/01-conference-group.jpg"
+    - "images/talks/clawar-2025/02-conference-group-2.jpg"
+    - "images/talks/clawar-2025/03-venue.jpg"
+    - "images/talks/clawar-2025/04-stage-group.jpg"

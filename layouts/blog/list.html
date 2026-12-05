@@ -1,0 +1,32 @@
+{{ define "main" }}
+{{ partial "page-header.html" (dict
+  "kicker" "Notes"
+  "title" "Blog"
+  "lead" "Occasional notes on dexterous hands, tactile sensing, hardware experiments and the gap between simulation and reality."
+) }}
+
+<section class="section section--tight">
+  <div class="container">
+    {{- if gt (len .Pages) 0 }}
+    <div class="blog-grid">
+      {{- range .Pages.ByDate.Reverse }}
+      <article class="blog-card">
+        <time class="blog-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+        <h2 class="blog-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        <p class="blog-summary">{{ .Summary | plainify | truncate 200 }}</p>
+        <a class="blog-more" href="{{ .RelPermalink }}">Read note {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon icon-xs") }}</a>
+      </article>
+      {{- end }}
+    </div>
+    {{- else }}
+    <div class="blog-coming">
+      <div>
+        <p class="blog-coming-kicker">Coming soon</p>
+        <p class="blog-coming-text">Notes on dexterous hands, tactile sensing, hardware experiments and the gap between simulation and reality.</p>
+      </div>
+      <span class="blog-coming-icon" aria-hidden="true">{{ partial "icon.html" (dict "name" "book" "class" "icon") }}</span>
+    </div>
+    {{- end }}
+  </div>
+</section>
+{{ end }}

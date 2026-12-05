@@ -11,6 +11,14 @@
 
 <section class="section section--tight">
   <div class="container">
+    <div class="archive-toolbar">
+      <p>All papers and the patent are available as a single BibTeX file for LaTeX users.</p>
+      <a class="btn btn--ghost" href="{{ "citations/zhenyuan-zhang.bib" | relURL }}" download>
+        {{ partial "icon.html" (dict "name" "document" "class" "icon icon-sm") }}
+        Download BibTeX (.bib)
+      </a>
+    </div>
+
     {{- range $pubs.GroupByDate "2006" }}
     <div class="year-group">
       <h2 class="year-heading">{{ .Key }}</h2>
@@ -32,7 +40,7 @@
             </p>
           </div>
           <div class="pub-row-links">
-            {{- with $p.Params.links }}{{ range . }}{{ $link := . }}{{ with .url }}<a class="chip-btn" href="{{ . }}">{{ $link.name | default "Link" }}</a>{{ end }}{{ end }}{{ end }}
+            {{- with $p.Params.links }}{{ range . }}{{ $link := . }}{{ with .url }}<a class="chip-btn" href="{{ . }}" {{ if not (hasPrefix . "/") }}target="_blank" rel="noopener"{{ end }}>{{ $link.name | default "Link" }}</a>{{ end }}{{ end }}{{ end }}
             <a class="chip-btn" href="https://scholar.google.com/scholar?q={{ .Title | urlquery }}" target="_blank" rel="noopener">Scholar</a>
             {{ partial "bibtex.html" . }}
           </div>
@@ -67,7 +75,7 @@
     {{- end }}
 
     <p class="section-footnote">
-      Missing a PDF or DOI? Links appear automatically once added to each publication's front matter.
+      Author copies are hosted in <code>static/papers/</code>; DOI links go to the publisher.
       <a href="{{ "/#publications" | relURL }}">Back to selected work {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon icon-xs") }}</a>
     </p>
   </div>

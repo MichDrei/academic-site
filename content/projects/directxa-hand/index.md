@@ -1,14 +1,14 @@
 ---
 title: "DirectXa Hand"
-subtitle: "A 16-DoF, fully-actuated direct-drive dexterous hand for embodied AI"
+subtitle: "A high-DoF, fully-actuated, whole-hand 3D force-sensitive dexterous hand for embodied AI"
 date: 2026-08-01
+weight: 10
 summary: >-
-  A 16-degree-of-freedom direct-drive hand designed from an optimization model:
-  kinematic geometry, joint modules, structure and electronics co-designed into a
-  wearable prototype for a dual-arm mobile manipulator.
+  A 16-degree-of-freedom direct-drive hand with whole-hand 3D force-sensitive
+  sensing, designed from an optimization model and built as a self-contained
+  platform for embodied manipulation.
 tags: ["Hardware", "Simulation"]
 status: "Ongoing"
-timeframe: "2025.08 – present"
 role: "Research Assistant · project lead for mechanical integration"
 cover: "images/projects/directxa-hand.svg"
 cover_alt: "Exploded view of a 16-DoF direct-drive dexterous hand with joint modules and finger assemblies"
@@ -22,6 +22,8 @@ links:
     url: ""
 featured: true
 ---
+<!-- TODO: add the three project innovations here when provided. -->
+
 ## Overview
 
 DirectXa is a 16-DoF, fully-actuated dexterous hand built around a simple premise:
@@ -32,7 +34,7 @@ direct-drive joint module that fits inside a human-scale finger.
 
 The final hand is a self-contained platform for embodied manipulation research:
 it mounts on a dual-arm mobile manipulator, runs over a single communication and
-power bus, and is intended to carry dense tactile skin in its next iteration.
+power bus, and integrates whole-hand 3D force-sensitive tactile coverage.
 
 ## My contribution
 

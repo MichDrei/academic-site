@@ -3,43 +3,57 @@
 #  Available tags: Paper · Patent · Award · Talk · Milestone
 #  `text` accepts Markdown (links, bold, italics).
 # ─────────────────────────────────────────────────────────────────────────────
-- date: "2026-08-15"
-  tag: "Award"
-  text: "**Best Student Paper Finalist** at IEEE WRC SARA 2026 for our work on high-rate full-hand tactile sensing for sim-to-real recognition and grasping."
+- date: "2026-11-28"
+  tag: "Milestone"
+  text: "Presented the lab's dexterous-hand and manipulation results at the **28th China Hi-Tech Fair** (SZTU booth, Shenzhen, 26–28 November), including a live teleoperation demo that drew a continuous crowd."
   link: ""
 
 - date: "2026-10-15"
   tag: "Award"
   text: "Our team received the **Second Prize** at the 2026 China International College Students' Innovation Competition (university level)."
+  link: ""
 
-- date: "2026-08-10"
+- date: "2026-08-22"
+  tag: "Award"
+  text: "**Best Student Paper Finalist** at IEEE WRC SARA 2026 for our work on high-rate full-hand tactile sensing for sim-to-real recognition and grasping."
+  link: ""
+
+- date: "2026-08-21"
   tag: "Paper"
   text: "**High-Rate Full-Hand Tactile Sensing for Sim-to-Real Recognition and Grasping** appeared at WRC SARA 2026, Beijing."
+  link: "https://doi.org/10.1109/WRCSARA71458.2026.11732568"
 
 - date: "2026-06-20"
   tag: "Paper"
   text: "**A Two-Stage Optimization Framework for Designing Direct-Drive Dexterous Robotic Hands** was published at IEEE ICCA 2026 in Almaty, Kazakhstan."
+  link: "https://doi.org/10.1109/ICCA69928.2026.11618238"
 
 - date: "2026-06-05"
   tag: "Award"
-  text: "Named a **“New Talent Scholar”** by the College of Future Technology, Shenzhen Technology University."
+  text: "Named a **“New Talent Scholar”** by the Future Technology School, Shenzhen Technology University."
+  link: ""
 
 - date: "2026-03-12"
   tag: "Patent"
   text: "Chinese invention patent **“A two-layer optimization design method for micro-motor direct-drive dexterous hands”** filed (application no. 202610300934.X); preliminary examination passed."
+  link: ""
 
 - date: "2026-02-10"
   tag: "Paper"
   text: "**HandAdapt: Evolutionary Co-Design of Link Proportions and Control Policy for Direct-Drive Dexterous Hands** submitted to IEEE ICRA 2027."
+  link: ""
 
 - date: "2025-09-20"
   tag: "Paper"
   text: "**Dexterous Hand Development with Full-Hand Tactile Perception and Learning-Based Grasp Stability Assessment** published in the CLAWAR 2025 proceedings (Springer)."
+  link: "https://doi.org/10.1007/978-3-032-09427-8_13"
 
 - date: "2025-08-01"
   tag: "Milestone"
   text: "Started as a **Research Assistant** at the Dexterous Robotics Lab, Shenzhen Technology University, advised by Prof. Qiang Li."
+  link: ""
 
-- date: "2024-11-22"
+- date: "2024-11-29"
   tag: "Paper"
   text: "**Designing of a Dexterous Hand and Performance Evaluation Based on Teleoperation** published at IEEE IRAC 2024 (co-first author)."
+  link: "https://doi.org/10.1109/IRAC63143.2024.10871387"

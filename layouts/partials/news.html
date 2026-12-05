@@ -17,7 +17,7 @@
           <span class="tag tag--{{ lower $item.tag }}">{{ $item.tag }}</span>
           <div class="news-text">
             {{ $item.text | markdownify }}
-            {{- with $item.link }}<a class="news-link" href="{{ . }}">Read more {{ partial "icon.html" (dict "name" "arrow-up-right" "class" "icon icon-xs") }}</a>{{ end -}}
+            {{- with $item.link }}<a class="news-link" href="{{ . }}" {{ if hasPrefix . "http" }}target="_blank" rel="noopener"{{ end }}>Read more {{ partial "icon.html" (dict "name" "arrow-up-right" "class" "icon icon-xs") }}</a>{{ end -}}
           </div>
         </li>
         {{- end }}

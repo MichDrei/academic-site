@@ -1,12 +1,12 @@
 {{ define "main" }}
-{{- $projects := sort .Pages "Date" "desc" -}}
+{{- $projects := sort .Pages "Params.weight" "asc" -}}
 {{ partial "page-header.html" (dict
   "parentName" "Engineering"
   "parentURL" "/#projects"
   "kicker" "Engineering portfolio"
   "title" "Projects"
-  "lead" "Hardware I have designed, built and characterised — from a 16-DoF hand to a 620-unit tactile skin and a fiber-optic sensing platform."
-  "meta" (printf "%d projects · hardware, embedded, simulation" (len $projects))
+  "lead" "Hardware, tactile sensing systems and software I have designed, built or am currently developing."
+  "meta" (printf "%d projects · hardware, embedded, simulation, software" (len $projects))
 ) }}
 
 <section class="section section--tight">

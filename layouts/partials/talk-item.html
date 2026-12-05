@@ -1,0 +1,50 @@
+{{- /* One talk / conference-service entry. Context: dict "talk" page-data "service" bool. */ -}}
+{{- $talk := .talk -}}
+{{- $isService := .service | default false -}}
+{{- $cover := $talk.cover -}}
+{{- if not $cover -}}
+  {{- with $talk.images }}{{ $cover = index . 0 }}{{ end -}}
+{{- end -}}
+<div class="{{ if $isService }}talk-service-item{{ else }}talk-item{{ end }}">
+  <span class="honor-year">{{ $talk.date }}</span>
+  <div class="talk-body">
+    {{- with $cover }}
+    <img class="talk-thumb" src="{{ . | relURL }}" alt="{{ $talk.image_alt | default $talk.title }}" loading="lazy" decoding="async">
+    {{- end }}
+    <p class="honor-title">{{ $talk.title }}</p>
+    {{- with $talk.title_en }}<p class="talk-title-en">{{ $talk.title_en }}</p>{{ end }}
+    <p class="honor-issuer">{{ $talk.event }}{{ with $talk.location }} · {{ $talk.location }}{{ end }}</p>
+    {{- with $talk.summary }}<p class="talk-summary">{{ $talk.summary }}</p>{{ end }}
+    {{- with $talk.note }}<p class="talk-note">{{ $talk.note }}</p>{{ end }}
+    <p class="talk-meta">
+      {{- with $talk.type }}<span class="talk-type">{{ $talk.type }}</span>{{ end -}}
+      {{- with $talk.role }}<span class="talk-role">{{ $talk.role }}</span>{{ end -}}
+      {{- with $talk.url -}}
+        {{- $href := . -}}{{- if hasPrefix . "/" }}{{ $href = . | relURL }}{{ end -}}
+        <a class="talk-link" href="{{ $href }}" {{ if hasPrefix . "http" }}target="_blank" rel="noopener"{{ end }}>{{ $talk.link_label | default "More" }} {{ partial "icon.html" (dict "name" "arrow-up-right" "class" "icon icon-xs") }}</a>
+      {{- end -}}
+      {{- with $talk.poster -}}
+        {{- $href := . -}}{{- if hasPrefix . "/" }}{{ $href = . | relURL }}{{ end -}}
+        <a class="talk-link" href="{{ $href }}" target="_blank" rel="noopener">{{ partial "icon.html" (dict "name" "document" "class" "icon icon-xs") }} {{ $talk.poster_label | default "Poster PDF" }}</a>
+      {{- end -}}
+      {{- with $talk.programme -}}
+        {{- $href := . -}}{{- if hasPrefix . "/" }}{{ $href = . | relURL }}{{ end -}}
+        <a class="talk-link" href="{{ $href }}" target="_blank" rel="noopener">{{ partial "icon.html" (dict "name" "document" "class" "icon icon-xs") }} {{ $talk.programme_label | default "Programme" }}</a>
+      {{- end -}}
+    </p>
+    {{- with $talk.images }}
+      {{- if gt (len .) 1 }}
+      <details class="talk-gallery">
+        <summary>{{ partial "icon.html" (dict "name" "camera" "class" "icon icon-xs") }} {{ len . }} photos</summary>
+        <div class="talk-gallery-grid">
+          {{- range $i, $img := . }}
+          <a href="{{ $img | relURL }}" target="_blank" rel="noopener" aria-label="Open photo {{ add $i 1 }} in a new tab">
+            <img src="{{ $img | relURL }}" alt="{{ $talk.title }} — photo {{ add $i 1 }}" loading="lazy" decoding="async">
+          </a>
+          {{- end }}
+        </div>
+      </details>
+      {{- end }}
+    {{- end }}
+  </div>
+</div>
