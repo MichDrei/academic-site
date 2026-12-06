@@ -13,7 +13,7 @@
     <article class="edu-detail" id="{{ .slug }}">
       <div class="edu-detail-head">
         {{- with .logo }}
-        <img class="edu-detail-logo" src="{{ . | relURL }}" alt="{{ $edu.org }} logo" width="96" height="96">
+        <img class="edu-detail-logo" src="{{ partial "url.html" . }}" alt="{{ $edu.org }} logo" width="96" height="96">
         {{- end }}
         <div class="edu-detail-title">
           <h2>
@@ -49,7 +49,7 @@
           {{- with .tags }}
           <ul class="chips chips--sm">{{ range . }}<li class="chip">{{ . }}</li>{{ end }}</ul>
           {{- end }}
-          <a class="btn btn--ghost" href="{{ "/projects/" | relURL }}">See projects {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon icon-sm") }}</a>
+          <a class="btn btn--ghost" href="{{ partial "url.html" "/projects/" }}">See projects {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon icon-sm") }}</a>
         </aside>
       </div>
     </article>
@@ -74,9 +74,9 @@
     </section>
 
     <p class="section-footnote">
-      <a href="{{ "/#education" | relURL }}">{{ partial "icon.html" (dict "name" "arrow-left" "class" "icon icon-xs") }} Back to education</a>
-      · <a href="{{ "/#experience" | relURL }}">Research experience</a>
-      · <a href="{{ "/#service" | relURL }}">Service</a>
+      <a href="{{ partial "url.html" "/#education" }}">{{ partial "icon.html" (dict "name" "arrow-left" "class" "icon icon-xs") }} Back to education</a>
+      · <a href="{{ partial "url.html" "/#experience" }}">Research experience</a>
+      · <a href="{{ partial "url.html" "/#service" }}">Service</a>
     </p>
   </div>
 </section>

@@ -2,9 +2,9 @@
 <section class="page-hero">
   <div class="container">
     <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="{{ "/" | relURL }}">Home</a>
+      <a href="{{ partial "url.html" "/" }}">Home</a>
       <span aria-hidden="true">/</span>
-      {{- with .parentURL }}<a href="{{ . | relURL }}">{{ $.parentName }}</a><span aria-hidden="true">/</span>{{ end -}}
+      {{- with .parentURL }}<a href="{{ partial "url.html" . }}">{{ $.parentName }}</a><span aria-hidden="true">/</span>{{ end -}}
       <span aria-current="page">{{ .title }}</span>
     </nav>
     <p class="eyebrow">{{ .kicker }}</p>

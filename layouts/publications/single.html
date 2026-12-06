@@ -3,8 +3,8 @@
 <article class="detail">
   <div class="container detail-container">
     <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="{{ "/" | relURL }}">Home</a><span aria-hidden="true">/</span>
-      <a href="{{ "/publications/" | relURL }}">Publications</a><span aria-hidden="true">/</span>
+      <a href="{{ partial "url.html" "/" }}">Home</a><span aria-hidden="true">/</span>
+      <a href="{{ partial "url.html" "/publications/" }}">Publications</a><span aria-hidden="true">/</span>
       <span aria-current="page">{{ .Params.venue_short }}</span>
     </nav>
 
@@ -26,7 +26,7 @@
 
     {{- with .Params.image }}
     <figure class="detail-figure">
-      <img src="{{ . | relURL }}" alt="{{ $pub.Params.image_alt | default $pub.Title }}" width="960" height="540">
+      <img src="{{ partial "url.html" . }}" alt="{{ $pub.Params.image_alt | default $pub.Title }}" width="960" height="540">
     </figure>
     {{- end }}
 
@@ -43,8 +43,8 @@
           <div class="bili-player">
             {{- if $.Params.video_file }}
             <video controls preload="metadata" playsinline
-              {{- with $.Params.video_poster }} poster="{{ . | relURL }}"{{ else }}{{ with $.Params.image }} poster="{{ . | relURL }}"{{ end }}{{ end }}>
-              <source src="{{ $.Params.video_file | relURL }}" type="video/mp4">
+              {{- with $.Params.video_poster }} poster="{{ partial "url.html" . }}"{{ else }}{{ with $.Params.image }} poster="{{ partial "url.html" . }}"{{ end }}{{ end }}>
+              <source src="{{ partial "url.html" $.Params.video_file }}" type="video/mp4">
               Your browser does not support the video tag.
             </video>
             {{- else }}
@@ -79,7 +79,7 @@
           {{- range .Params.links }}
             {{- $link := . }}
             {{- with .url }}
-            <a class="btn btn--ghost" href="{{ . }}" {{ if not (hasPrefix . "/") }}target="_blank" rel="noopener"{{ end }}>
+            <a class="btn btn--ghost" href="{{ partial "url.html" . }}" {{ if not (hasPrefix . "/") }}target="_blank" rel="noopener"{{ end }}>
               {{- if eq $link.name "Paper" }}{{ partial "icon.html" (dict "name" "document" "class" "icon icon-sm") }}{{ else }}{{ partial "icon.html" (dict "name" "link" "class" "icon icon-sm") }}{{ end }}
               {{ $link.name }}
             </a>
@@ -93,8 +93,8 @@
           <a class="btn btn--primary" href="https://scholar.google.com/scholar?q={{ .Title | urlquery }}" target="_blank" rel="noopener">
             {{ partial "icon.html" (dict "name" "scholar" "class" "icon icon-sm") }} Find on Google Scholar
           </a>
-          <a class="btn btn--ghost" href="{{ "citations/zhenyuan-zhang.bib" | relURL }}" download>Download .bib</a>
-          <a class="btn btn--ghost" href="{{ "/publications/" | relURL }}">{{ partial "icon.html" (dict "name" "arrow-left" "class" "icon icon-sm") }} All publications</a>
+          <a class="btn btn--ghost" href="{{ partial "url.html" "citations/zhenyuan-zhang.bib" }}" download>Download .bib</a>
+          <a class="btn btn--ghost" href="{{ partial "url.html" "/publications/" }}">{{ partial "icon.html" (dict "name" "arrow-left" "class" "icon icon-sm") }} All publications</a>
         </div>
       </div>
 
@@ -110,7 +110,7 @@
           </dl>
           {{- with .Params.links }}
           <div class="aside-links">
-            {{- range . }}{{ $link := . }}{{ with .url }}<a class="chip-btn" href="{{ . }}" {{ if not (hasPrefix . "/") }}target="_blank" rel="noopener"{{ end }}>{{ $link.name }}</a>{{ end }}{{ end }}
+            {{- range . }}{{ $link := . }}{{ with .url }}<a class="chip-btn" href="{{ partial "url.html" . }}" {{ if not (hasPrefix . "/") }}target="_blank" rel="noopener"{{ end }}>{{ $link.name }}</a>{{ end }}{{ end }}
           </div>
           {{- end }}
         </div>

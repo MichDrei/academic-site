@@ -1,0 +1,16 @@
+{{- $url := . -}}
+{{- if $url -}}
+  {{- if not (or (hasPrefix $url "http://") (hasPrefix $url "https://") (hasPrefix $url "mailto:") (hasPrefix $url "tel:") (hasPrefix $url "//") (hasPrefix $url "#")) -}}
+    {{- $base := site.Home.RelPermalink -}}
+    {{- if not (hasPrefix $url $base) -}}
+      {{- if eq $url "/" -}}
+        {{- $url = $base -}}
+      {{- else if hasPrefix $url "/" -}}
+        {{- $url = printf "%s%s" (strings.TrimSuffix "/" $base) $url -}}
+      {{- else -}}
+        {{- $url = printf "%s%s" $base $url -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $url -}}

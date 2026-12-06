@@ -3,7 +3,7 @@
 <article class="project-card" data-tags="{{ delimit $tags " " }}" data-project-card>
   <a class="project-cover" href="{{ $project.RelPermalink }}" aria-label="Open {{ $project.Title }}">
     {{- with $project.Params.cover }}
-      <img src="{{ . | relURL }}" alt="{{ $project.Params.cover_alt | default $project.Title }}" width="640" height="360" loading="lazy" decoding="async">
+      <img src="{{ partial "url.html" . }}" alt="{{ $project.Params.cover_alt | default $project.Title }}" width="640" height="360" loading="lazy" decoding="async">
     {{- else }}
       <span class="project-cover-fallback">{{ partial "icon.html" (dict "name" "code" "class" "icon") }}</span>
     {{- end }}

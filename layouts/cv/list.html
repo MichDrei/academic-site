@@ -3,7 +3,7 @@
 <section class="page-hero cv-hero">
   <div class="container">
     <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="{{ "/" | relURL }}">Home</a><span aria-hidden="true">/</span>
+      <a href="{{ partial "url.html" "/" }}">Home</a><span aria-hidden="true">/</span>
       <span aria-current="page">CV</span>
     </nav>
     <p class="eyebrow">Curriculum Vitae</p>
@@ -13,11 +13,11 @@
         <p class="page-lead">The PDF below is the single source of truth for this website: replace the file, push, and the download and date update automatically.</p>
       </div>
       <div class="cv-actions">
-        <a class="btn btn--primary" href="{{ $cv.url }}" download="{{ $cv.download_name }}">
+        <a class="btn btn--primary" href="{{ partial "url.html" $cv.url }}" download="{{ $cv.download_name }}">
           {{ partial "icon.html" (dict "name" "download" "class" "icon icon-sm") }}
           Download PDF
         </a>
-        <a class="btn btn--ghost" href="{{ $cv.url }}" target="_blank" rel="noopener">
+        <a class="btn btn--ghost" href="{{ partial "url.html" $cv.url }}" target="_blank" rel="noopener">
           {{ partial "icon.html" (dict "name" "window" "class" "icon icon-sm") }}
           Open in new tab
         </a>
@@ -43,14 +43,14 @@
       <div class="cv-error" data-cv-error hidden>
         <p class="cv-error-title">Inline preview unavailable</p>
         <p data-cv-error-message>The preview could not be loaded in this browser.</p>
-        <a class="btn btn--primary" href="{{ $cv.url }}" download="{{ $cv.download_name }}">Download the CV instead</a>
+        <a class="btn btn--primary" href="{{ partial "url.html" $cv.url }}" download="{{ $cv.download_name }}">Download the CV instead</a>
       </div>
       <noscript>
-        <p class="cv-noscript">JavaScript is disabled. <a href="{{ $cv.url }}">Open the CV PDF</a>.</p>
+        <p class="cv-noscript">JavaScript is disabled. <a href="{{ partial "url.html" $cv.url }}">Open the CV PDF</a>.</p>
       </noscript>
     </div>
     <div class="cv-foot">
-      <p>Prefer a one-page overview? The <a href="{{ "/#experience" | relURL }}">experience section</a> and <a href="{{ "/#publications" | relURL }}">publication list</a> on the home page cover the same material.</p>
+      <p>Prefer a one-page overview? The <a href="{{ partial "url.html" "/#experience" }}">experience section</a> and <a href="{{ partial "url.html" "/#publications" }}">publication list</a> on the home page cover the same material.</p>
       <p class="mono">CV_LAST_UPDATED={{ $cv.updated | default "unknown" }} · SOURCE={{ $cv.source }}</p>
     </div>
   </div>
@@ -66,5 +66,5 @@
     };
   }
 </script>
-<script type="module" src="{{ "js/cv-viewer.js" | relURL }}"></script>
+<script type="module" src="{{ partial "url.html" "js/cv-viewer.js" }}"></script>
 {{ end }}

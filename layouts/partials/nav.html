@@ -1,7 +1,7 @@
 {{- $author := site.GetPage "/authors/admin" -}}
 <header class="site-nav" data-nav>
   <div class="container nav-inner">
-    <a class="brand" href="{{ "/" | relURL }}" aria-label="{{ site.Title }} — home">
+    <a class="brand" href="{{ partial "url.html" "/" }}" aria-label="{{ site.Title }} — home">
       <span class="brand-mark" aria-hidden="true">Z</span>
       <span class="brand-text">
         <span class="brand-name">{{ site.Title }}</span>
@@ -14,7 +14,7 @@
         {{- if not .Params.cta }}
           {{- $section := "" -}}
           {{- if strings.Contains .URL "#" }}{{ $section = index (split .URL "#") 1 }}{{ end -}}
-          <a href="{{ .URL | relURL }}" {{ with $section }}data-spy="{{ . }}"{{ end }}>{{ .Name }}</a>
+          <a href="{{ partial "url.html" .URL }}" {{ with $section }}data-spy="{{ . }}"{{ end }}>{{ .Name }}</a>
         {{- end -}}
       {{- end -}}
     </nav>
@@ -22,7 +22,7 @@
     <div class="nav-actions">
       {{- range site.Menus.main -}}
         {{- if .Params.cta }}
-          <a class="nav-cta" href="{{ .URL | relURL }}" {{ if .Params.newTab }}target="_blank" rel="noopener"{{ end }}>
+          <a class="nav-cta" href="{{ partial "url.html" .URL }}" {{ if .Params.newTab }}target="_blank" rel="noopener"{{ end }}>
             {{ partial "icon.html" (dict "name" "document" "class" "icon icon-sm") }}
             <span>{{ .Name }}</span>
           </a>
@@ -44,7 +44,7 @@
   <div class="mobile-panel" id="mobile-menu" hidden>
     <nav class="mobile-links" aria-label="Mobile navigation">
       {{- range site.Menus.main -}}
-        <a href="{{ .URL | relURL }}" {{ if .Params.newTab }}target="_blank" rel="noopener"{{ end }} class="{{ if .Params.cta }}mobile-cta{{ end }}">
+        <a href="{{ partial "url.html" .URL }}" {{ if .Params.newTab }}target="_blank" rel="noopener"{{ end }} class="{{ if .Params.cta }}mobile-cta{{ end }}">
           <span>{{ .Name }}</span>
           {{ if .Params.newTab }}{{ partial "icon.html" (dict "name" "arrow-up-right" "class" "icon icon-sm") }}{{ else }}{{ partial "icon.html" (dict "name" "arrow-right" "class" "icon icon-sm") }}{{ end }}
         </a>

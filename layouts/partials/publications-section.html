@@ -7,7 +7,7 @@
         <p class="eyebrow">02 — Selected work</p>
         <h2 class="section-title">Selected Publications</h2>
       </div>
-      <a class="section-link" href="{{ "/publications/" | relURL }}">Full publication list {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon icon-sm") }}</a>
+      <a class="section-link" href="{{ partial "url.html" "/publications/" }}">Full publication list {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon icon-sm") }}</a>
     </div>
 
     <div class="pub-list">
@@ -16,7 +16,7 @@
 
     <p class="section-footnote">
       Also: {{ len hugo.Data.patents }} Chinese invention patent application and 1 manuscript under review.
-      <a href="{{ "/publications/" | relURL }}">Browse all {{ len $pubs }} publications {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon icon-xs") }}</a>
+      <a href="{{ partial "url.html" "/publications/" }}">Browse all {{ len $pubs }} publications {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon icon-xs") }}</a>
     </p>
   </div>
 </section>

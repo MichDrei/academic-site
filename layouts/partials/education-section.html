@@ -6,16 +6,16 @@
         <p class="eyebrow">04 — Academic background</p>
         <h2 class="section-title">Education</h2>
       </div>
-      <a class="section-link" href="{{ "/education/" | relURL }}">Education details {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon icon-sm") }}</a>
+      <a class="section-link" href="{{ partial "url.html" "/education/" }}">Education details {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon icon-sm") }}</a>
     </div>
 
     <div class="edu-rows">
       {{- range $cv.education }}
       {{- $edu := . }}
-      <a class="edu-row" href="{{ "/education/" | relURL }}#{{ .slug }}">
+      <a class="edu-row" href="{{ partial "url.html" "/education/" }}#{{ .slug }}">
         <span class="edu-row-logo">
           {{- with .logo }}
-          <img src="{{ . | relURL }}" alt="{{ $edu.org }} logo" width="96" height="96" loading="lazy">
+          <img src="{{ partial "url.html" . }}" alt="{{ $edu.org }} logo" width="96" height="96" loading="lazy">
           {{- else }}
           {{ partial "icon.html" (dict "name" "building" "class" "icon") }}
           {{- end }}

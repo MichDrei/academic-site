@@ -6,7 +6,7 @@
         <p class="eyebrow">08 — Notes</p>
         <h2 class="section-title">Blog</h2>
       </div>
-      <a class="section-link" href="{{ "/blog/" | relURL }}">All posts {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon icon-sm") }}</a>
+      <a class="section-link" href="{{ partial "url.html" "/blog/" }}">All posts {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon icon-sm") }}</a>
     </div>
 
     {{- if gt (len $posts) 0 }}

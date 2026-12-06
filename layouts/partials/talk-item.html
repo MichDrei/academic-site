@@ -9,7 +9,7 @@
   <span class="honor-year">{{ $talk.date }}</span>
   <div class="talk-body">
     {{- with $cover }}
-    <img class="talk-thumb" src="{{ . | relURL }}" alt="{{ $talk.image_alt | default $talk.title }}" loading="lazy" decoding="async">
+    <img class="talk-thumb" src="{{ partial "url.html" . }}" alt="{{ $talk.image_alt | default $talk.title }}" loading="lazy" decoding="async">
     {{- end }}
     <p class="honor-title">{{ $talk.title }}</p>
     {{- with $talk.title_en }}<p class="talk-title-en">{{ $talk.title_en }}</p>{{ end }}
@@ -20,15 +20,15 @@
       {{- with $talk.type }}<span class="talk-type">{{ $talk.type }}</span>{{ end -}}
       {{- with $talk.role }}<span class="talk-role">{{ $talk.role }}</span>{{ end -}}
       {{- with $talk.url -}}
-        {{- $href := . -}}{{- if hasPrefix . "/" }}{{ $href = . | relURL }}{{ end -}}
+        {{- $href := . -}}{{- if hasPrefix . "/" }}{{ $href = partial "url.html" . }}{{ end -}}
         <a class="talk-link" href="{{ $href }}" {{ if hasPrefix . "http" }}target="_blank" rel="noopener"{{ end }}>{{ $talk.link_label | default "More" }} {{ partial "icon.html" (dict "name" "arrow-up-right" "class" "icon icon-xs") }}</a>
       {{- end -}}
       {{- with $talk.poster -}}
-        {{- $href := . -}}{{- if hasPrefix . "/" }}{{ $href = . | relURL }}{{ end -}}
+        {{- $href := . -}}{{- if hasPrefix . "/" }}{{ $href = partial "url.html" . }}{{ end -}}
         <a class="talk-link" href="{{ $href }}" target="_blank" rel="noopener">{{ partial "icon.html" (dict "name" "document" "class" "icon icon-xs") }} {{ $talk.poster_label | default "Poster PDF" }}</a>
       {{- end -}}
       {{- with $talk.programme -}}
-        {{- $href := . -}}{{- if hasPrefix . "/" }}{{ $href = . | relURL }}{{ end -}}
+        {{- $href := . -}}{{- if hasPrefix . "/" }}{{ $href = partial "url.html" . }}{{ end -}}
         <a class="talk-link" href="{{ $href }}" target="_blank" rel="noopener">{{ partial "icon.html" (dict "name" "document" "class" "icon icon-xs") }} {{ $talk.programme_label | default "Programme" }}</a>
       {{- end -}}
     </p>
@@ -38,8 +38,8 @@
         <summary>{{ partial "icon.html" (dict "name" "camera" "class" "icon icon-xs") }} {{ len . }} photos</summary>
         <div class="talk-gallery-grid">
           {{- range $i, $img := . }}
-          <a href="{{ $img | relURL }}" target="_blank" rel="noopener" aria-label="Open photo {{ add $i 1 }} in a new tab">
-            <img src="{{ $img | relURL }}" alt="{{ $talk.title }} — photo {{ add $i 1 }}" loading="lazy" decoding="async">
+          <a href="{{ partial "url.html" $img }}" target="_blank" rel="noopener" aria-label="Open photo {{ add $i 1 }} in a new tab">
+            <img src="{{ partial "url.html" $img }}" alt="{{ $talk.title }} — photo {{ add $i 1 }}" loading="lazy" decoding="async">
           </a>
           {{- end }}
         </div>

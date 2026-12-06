@@ -440,8 +440,14 @@ be reused almost unchanged.
 
 **All links point to `YOUR-USERNAME.github.io` / CSS is missing after deploy.**
 Set `baseURL` in `config/_default/config.yaml` to your real Pages URL. The
-workflow also passes `--baseURL` from `actions/configure-pages`, so a wrong
-`baseURL` only affects local absolute links.
+workflow also passes `--baseURL` from `actions/configure-pages`.
+
+**Internal links:** always wrap site paths with
+`{{ partial "url.html" "/papers/example.pdf" }}` (or a variable) instead of
+writing a raw `href="/papers/..."`. A project page is served from
+`https://<user>.github.io/<repo>/`, so root-absolute links skip the repository
+name and return 404. The helper adds the correct base path and leaves external
+URLs untouched.
 
 **The CV date says today after deployment.**
 `os.Stat` reads the file's mtime, which a fresh clone resets. The workflow writes

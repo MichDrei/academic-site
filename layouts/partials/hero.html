@@ -16,8 +16,8 @@
               role="img"
               aria-label="{{ $author.Title }}. Pixel-art avatar; hover or focus to reveal the photograph."
               title="Hover to see the photo">
-              <img class="avatar avatar--first" src="{{ $first | relURL }}" alt="" aria-hidden="true" width="220" height="220" decoding="async">
-              <img class="avatar avatar--real" src="{{ $real | relURL }}" alt="" aria-hidden="true" width="220" height="220" decoding="async">
+              <img class="avatar avatar--first" src="{{ partial "url.html" $first }}" alt="" aria-hidden="true" width="220" height="220" decoding="async">
+              <img class="avatar avatar--real" src="{{ partial "url.html" $real }}" alt="" aria-hidden="true" width="220" height="220" decoding="async">
               {{- if $author.Params.avatar_first }}
               <span class="avatar-hint" aria-hidden="true">Hover</span>
               {{- end }}
@@ -87,7 +87,7 @@
         {{- end }}
 
         <div class="hero-actions">
-          <a class="btn btn--primary" href="{{ $cv.url }}" target="_blank" rel="noopener">
+          <a class="btn btn--primary" href="{{ partial "url.html" $cv.url }}" target="_blank" rel="noopener">
             {{ partial "icon.html" (dict "name" "download" "class" "icon icon-sm") }}
             Download CV
           </a>
@@ -95,7 +95,7 @@
             {{ partial "icon.html" (dict "name" "mail" "class" "icon icon-sm") }}
             Email me
           </a>
-          <a class="text-link" href="{{ "/publications/" | relURL }}">Full publication list {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon icon-xs") }}</a>
+          <a class="text-link" href="{{ partial "url.html" "/publications/" }}">Full publication list {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon icon-xs") }}</a>
         </div>
       </div>
     </div>

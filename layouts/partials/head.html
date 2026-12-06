@@ -43,20 +43,20 @@
   })();
 </script>
 
-<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
-<link rel="apple-touch-icon" href="{{ "uploads/avatar.jpg" | relURL }}">
+<link rel="icon" href="{{ partial "url.html" "favicon.svg" }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ partial "url.html" "uploads/avatar.jpg" }}">
 
 {{- /* Self-hosted fonts: no third-party requests, no layout shift. */ -}}
-<link rel="preload" href="{{ "fonts/inter-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{{ "fonts/newsreader-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ partial "url.html" "fonts/inter-latin.woff2" }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ partial "url.html" "fonts/newsreader-latin.woff2" }}" as="font" type="font/woff2" crossorigin>
 
 {{- $css := resources.Get "css/main.css" | minify | fingerprint -}}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 
 {{- if or (eq .Section "projects") .Params.math }}
-  <link rel="stylesheet" href="{{ "katex/katex.min.css" | relURL }}">
-  <script defer src="{{ "katex/katex.min.js" | relURL }}"></script>
-  <script defer src="{{ "katex/auto-render.min.js" | relURL }}"></script>
+  <link rel="stylesheet" href="{{ partial "url.html" "katex/katex.min.css" }}">
+  <script defer src="{{ partial "url.html" "katex/katex.min.js" }}"></script>
+  <script defer src="{{ partial "url.html" "katex/auto-render.min.js" }}"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       if (window.renderMathInElement) {

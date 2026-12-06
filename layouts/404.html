@@ -5,8 +5,8 @@
     <h1>Page not found</h1>
     <p>The page you are looking for has moved or never existed.</p>
     <div class="hero-actions" style="justify-content:center">
-      <a class="btn btn--primary" href="{{ "/" | relURL }}">Back to home</a>
-      <a class="btn btn--ghost" href="{{ "/publications/" | relURL }}">Publications</a>
+      <a class="btn btn--primary" href="{{ partial "url.html" "/" }}">Back to home</a>
+      <a class="btn btn--ghost" href="{{ partial "url.html" "/publications/" }}">Publications</a>
     </div>
   </div>
 </section>

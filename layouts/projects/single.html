@@ -3,8 +3,8 @@
 <article class="detail project-detail">
   <div class="container detail-container">
     <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="{{ "/" | relURL }}">Home</a><span aria-hidden="true">/</span>
-      <a href="{{ "/projects/" | relURL }}">Projects</a><span aria-hidden="true">/</span>
+      <a href="{{ partial "url.html" "/" }}">Home</a><span aria-hidden="true">/</span>
+      <a href="{{ partial "url.html" "/projects/" }}">Projects</a><span aria-hidden="true">/</span>
       <span aria-current="page">{{ .Title }}</span>
     </nav>
 
@@ -19,7 +19,7 @@
 
     {{- with .Params.cover }}
     <figure class="detail-figure">
-      <img src="{{ . | relURL }}" alt="{{ $project.Params.cover_alt | default $project.Title }}" width="1200" height="675">
+      <img src="{{ partial "url.html" . }}" alt="{{ $project.Params.cover_alt | default $project.Title }}" width="1200" height="675">
     </figure>
     {{- end }}
 
@@ -35,7 +35,7 @@
           <div class="gallery">
             {{- range . }}
             <figure>
-              <img src="{{ .image | relURL }}" alt="{{ .caption | default "Project image" }}" loading="lazy" width="960" height="540">
+              <img src="{{ partial "url.html" .image }}" alt="{{ .caption | default "Project image" }}" loading="lazy" width="960" height="540">
               {{- with .caption }}<figcaption>{{ . }}</figcaption>{{ end }}
             </figure>
             {{- end }}
@@ -46,13 +46,13 @@
         {{- with .Params.links }}
         <div class="detail-actions">
           {{- range . }}{{ $link := . }}{{ with .url }}
-          <a class="btn btn--primary" href="{{ . }}" {{ if not (hasPrefix . "/") }}target="_blank" rel="noopener"{{ end }}>{{ $link.name }}</a>
+          <a class="btn btn--primary" href="{{ partial "url.html" . }}" {{ if not (hasPrefix . "/") }}target="_blank" rel="noopener"{{ end }}>{{ $link.name }}</a>
           {{- end }}{{ end }}
         </div>
         {{- end }}
 
         <div class="detail-actions">
-          <a class="btn btn--ghost" href="{{ "/projects/" | relURL }}">{{ partial "icon.html" (dict "name" "arrow-left" "class" "icon icon-sm") }} All projects</a>
+          <a class="btn btn--ghost" href="{{ partial "url.html" "/projects/" }}">{{ partial "icon.html" (dict "name" "arrow-left" "class" "icon icon-sm") }} All projects</a>
         </div>
       </div>
 

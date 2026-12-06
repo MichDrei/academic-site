@@ -10,11 +10,11 @@
     {{- with $homeImage }}
       {{- if $homeWebp }}
       <picture>
-        <source srcset="{{ $homeWebp | relURL }}" type="image/webp">
-        <img src="{{ . | relURL }}" alt="{{ $homeAlt }}" loading="lazy" decoding="async">
+        <source srcset="{{ partial "url.html" $homeWebp }}" type="image/webp">
+        <img src="{{ partial "url.html" . }}" alt="{{ $homeAlt }}" loading="lazy" decoding="async">
       </picture>
       {{- else }}
-      <img src="{{ . | relURL }}" alt="{{ $homeAlt }}" loading="lazy" decoding="async">
+      <img src="{{ partial "url.html" . }}" alt="{{ $homeAlt }}" loading="lazy" decoding="async">
       {{- end }}
     {{- else }}
       <span class="pub-figure-fallback">{{ partial "icon.html" (dict "name" "document" "class" "icon") }}</span>
@@ -48,7 +48,7 @@
         {{- range . }}
           {{- $link := . }}
           {{- with .url }}
-          <a class="chip-btn" href="{{ . }}" {{ if not (hasPrefix . "/") }}target="_blank" rel="noopener"{{ end }}>
+          <a class="chip-btn" href="{{ partial "url.html" . }}" {{ if not (hasPrefix . "/") }}target="_blank" rel="noopener"{{ end }}>
             {{ if eq $link.name "Paper" }}{{ partial "icon.html" (dict "name" "document" "class" "icon icon-xs") }}{{ else }}{{ partial "icon.html" (dict "name" "link" "class" "icon icon-xs") }}{{ end }}
             {{ $link.name | default "Link" }}
           </a>

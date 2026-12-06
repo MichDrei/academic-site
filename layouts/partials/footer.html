@@ -31,7 +31,7 @@
 
     <div class="footer-col footer-cv">
       <p class="footer-label">Curriculum Vitae</p>
-      <a href="{{ $cv.url }}" target="_blank" rel="noopener">Download PDF</a>
+      <a href="{{ partial "url.html" $cv.url }}" target="_blank" rel="noopener">Download PDF</a>
       {{- with $cv.updated }}<span class="mono">Last updated {{ . }}</span>{{ end }}
     </div>
   </div>
