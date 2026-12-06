@@ -34,7 +34,6 @@
   location: "Zhuhai, China"
   type: "Invited talk"
   role: "Invited speaker"
-  project_url: "/projects/directxa-hand/"
   url: ""
   image_alt: "Zhenyuan Zhang giving an invited talk at the Guangdong–Hong Kong–Macao University Electromagnetics Forum"
   images:
@@ -51,7 +50,6 @@
   location: "Almaty, Kazakhstan"
   type: "Oral"
   role: "Presenter"
-  project_url: "/projects/directxa-hand/"
   url: "/publications/icca-2026/"
   link_label: "Paper"
   image_alt: "Zhenyuan Zhang presenting at IEEE ICCA 2026 in Almaty"
