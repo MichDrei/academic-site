@@ -14,12 +14,22 @@
         {{- with .Params.status }}<span class="project-status project-status--inline">{{ . }}</span>{{ end }}
       </div>
       <h1 class="detail-title">{{ .Title }}</h1>
-      {{- with .Params.subtitle }}<p class="detail-subtitle">{{ . }}</p>{{ end }}
+      {{- with .Params.subtitle }}<p class="detail-subtitle" data-lang="en">{{ . }}</p>{{ end }}
+      {{- with .Params.subtitle_zh }}<p class="detail-subtitle" data-lang="zh" lang="zh-CN">{{ . }}</p>{{ end }}
     </header>
+
+    {{- if .Params.bilingual }}
+    <div class="project-lang-switch" role="group" aria-label="Article language">
+      <button type="button" class="project-lang-btn is-active" data-project-lang-btn="en" aria-pressed="true">English</button>
+      <button type="button" class="project-lang-btn" data-project-lang-btn="zh" aria-pressed="false">中文</button>
+    </div>
+    {{- end }}
 
     {{- with .Params.cover }}
     <figure class="detail-figure">
       <img src="{{ partial "url.html" . }}" alt="{{ $project.Params.cover_alt | default $project.Title }}" width="1200" height="675">
+      {{- with $project.Params.cover_caption }}<figcaption data-lang="en">{{ . }}</figcaption>{{ end }}
+      {{- with $project.Params.cover_caption_zh }}<figcaption data-lang="zh" lang="zh-CN">{{ . }}</figcaption>{{ end }}
     </figure>
     {{- end }}
 

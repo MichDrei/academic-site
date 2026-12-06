@@ -35,6 +35,7 @@ experience:
     location: "Shenzhen, China"
     advisor: "Prof. Qiang Li"
     project: "DirectXa Hand — a high-DoF, fully-actuated dexterous hand for embodied AI"
+    project_url: "/projects/directxa-hand/"
     summary: >-
       Lead the kinematics optimization and the mechanical/electromechanical
       integration of a 16-DoF direct-drive dexterous hand, from optimization
@@ -78,7 +79,7 @@ experience:
       - "**Kinematics and simulation delivery.** Derived forward/inverse D-H models, analyzed the workspace, and built a high-accuracy URDF that became the team's standard simulation and hardware baseline for teleoperation experiments (IEEE IRAC 2024, co-first author)."
     tags: ["Hardware", "Kinematics", "URDF"]
 
-  - role: "Undergraduate Core Member, New Talent Program"
+  - role: "Undergraduate Core Member, Top Talent Class"
     org: "Future Technology School, Shenzhen Technology University"
     org_url: "https://www.sztu.edu.cn/"
     date_start: "2023.01"
@@ -106,12 +107,12 @@ honors:
     note: "Key member"
     level: "University"
   - year: "2026"
-    title: "\u201cNew Talent Scholar\u201d Honorary Title"
+    title: "\u201cTop Talent Scholar\u201d Honorary Title"
     issuer: "Future Technology School, Shenzhen Technology University"
     note: ""
     level: "University"
   - year: "2025"
-    title: "Zhenxiong New Talent Scholarship"
+    title: "Zhenxiong Top Talent Scholarship"
     issuer: "Shenzhen Technology University"
     note: "Second Prize, Dean's Special Award, Third Prize (2024–2025)"
     level: "University"

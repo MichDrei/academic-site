@@ -241,6 +241,12 @@ Write freely in Markdown. Headings, lists, tables, images, code and math
 ```
 
 Project detail pages are generated automatically at `/projects/my-project/`.
+
+For a bilingual project, set `bilingual: true` and `subtitle_zh`, then wrap
+each version in `{{% lang-zh %}}…{{% /lang-zh %}}` / `{{% lang-en %}}…{{% /lang-en %}}`.
+The DirectXa page also uses `project-figure` and `project-figrow` shortcodes for
+single images and multi-image rows. Its cover is the first image from the
+source Word document.
 Images for the gallery:
 
 ```yaml

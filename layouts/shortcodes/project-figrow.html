@@ -1,0 +1,13 @@
+{{- $srcs := slice -}}
+{{- with .Get "src1" }}{{ $srcs = $srcs | append . }}{{ end -}}
+{{- with .Get "src2" }}{{ $srcs = $srcs | append . }}{{ end -}}
+{{- with .Get "src3" }}{{ $srcs = $srcs | append . }}{{ end -}}
+{{- $cols := .Get "cols" | default (printf "%d" (len $srcs)) -}}
+<div class="project-figrow project-figrow--{{ $cols }}">
+  {{- range $srcs }}
+  <figure class="project-figure">
+    <img src="{{ partial "url.html" . }}" alt="{{ $.Get "alt" | default "DirectXa Hand" }}" loading="lazy">
+  </figure>
+  {{- end }}
+</div>
+{{- with .Get "caption" }}<p class="project-figrow-caption">{{ . | markdownify }}</p>{{ end }}

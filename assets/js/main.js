@@ -109,6 +109,28 @@
     });
   }
 
+  /* ── Bilingual project pages ───────────────────────────────────────────── */
+  var langButtons = Array.prototype.slice.call(document.querySelectorAll('[data-project-lang-btn]'));
+  if (langButtons.length) {
+    var setProjectLang = function (lang) {
+      document.documentElement.setAttribute('data-project-lang', lang);
+      langButtons.forEach(function (btn) {
+        var active = btn.getAttribute('data-project-lang-btn') === lang;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+      try { localStorage.setItem('zz-project-lang', lang); } catch (e) {}
+    };
+    var storedLang = 'en';
+    try { storedLang = localStorage.getItem('zz-project-lang') || 'en'; } catch (e) {}
+    setProjectLang(storedLang === 'zh' ? 'zh' : 'en');
+    langButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        setProjectLang(btn.getAttribute('data-project-lang-btn'));
+      });
+    });
+  }
+
   /* ── Project filters ───────────────────────────────────────────────────── */
   var filterButtons = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
   var cards = Array.prototype.slice.call(document.querySelectorAll('[data-project-card]'));

@@ -772,16 +772,8 @@ body.menu-open { overflow: hidden; }
 }
 .news-list {
   list-style: none;
-  max-height: 352px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-  scrollbar-color: var(--line-strong) transparent;
 }
-.news-list.is-expanded { max-height: none; }
-.news-list::-webkit-scrollbar { width: 8px; }
-.news-list::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 99px; }
-.news-list::-webkit-scrollbar-track { background: transparent; }
+.news-list:not(.is-expanded) .news-item:nth-child(n + 6) { display: none; }
 
 .news-item {
   display: grid;
@@ -1431,6 +1423,10 @@ body.menu-open { overflow: hidden; }
 }
 .footer-built a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
 .footer-built a:hover { color: var(--accent); }
+.footer-friend { display: flex; align-items: center; gap: 6px; }
+.footer-friend-label { color: var(--faint); }
+.footer-friend a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+.footer-friend a:hover { color: var(--accent); }
 
 /* ── Sub-page headers & breadcrumbs ──────────────────────────────────────── */
 .page-hero {
@@ -1537,6 +1533,9 @@ body.menu-open { overflow: hidden; }
   font-size: 9.5px;
   color: var(--muted);
 }
+.detail-figure figcaption[data-lang="zh"] { display: none; }
+html[data-project-lang="zh"] .detail-figure figcaption[data-lang="en"] { display: none; }
+html[data-project-lang="zh"] .detail-figure figcaption[data-lang="zh"] { display: block; }
 .detail-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 274px;
@@ -2107,3 +2106,70 @@ body.menu-open { overflow: hidden; }
 @media (max-width: 620px) {
   .blog-coming-icon { display: none; }
 }
+
+/* ── Bilingual project article ──────────────────────────────────────────── */
+.project-lang-switch {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  margin: -6px 0 18px;
+}
+.project-lang-btn {
+  padding: 5px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.project-lang-btn:hover { border-color: var(--accent-line); color: var(--accent); }
+.project-lang-btn.is-active { border-color: var(--accent-line); background: var(--accent-soft); color: var(--accent); }
+.detail-subtitle[data-lang="zh"] { display: none; }
+.project-lang--zh { display: none; }
+html[data-project-lang="zh"] .detail-subtitle[data-lang="en"] { display: none; }
+html[data-project-lang="zh"] .detail-subtitle[data-lang="zh"] { display: block; }
+html[data-project-lang="zh"] .project-lang--en { display: none; }
+html[data-project-lang="zh"] .project-lang--zh { display: block; }
+
+.project-lang > :first-child { margin-top: 0; }
+.project-figure { margin: 22px 0; }
+.project-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.project-figure figcaption,
+.project-figrow-caption {
+  margin-top: 7px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  text-align: center;
+}
+.project-figrow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 22px 0 4px; align-items: center; }
+.project-figrow--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.project-figrow .project-figure { margin: 0; }
+.project-figrow-caption { margin: 4px 0 22px; }
+.project-figure--portrait img { max-width: 560px; margin-inline: auto; }
+@media (max-width: 720px) {
+  .project-figrow, .project-figrow--3 { grid-template-columns: 1fr; }
+  .project-lang-switch { justify-content: flex-start; margin-top: 0; }
+}
+
+.timeline-project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 5px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--accent);
+}
+.timeline-project-link:hover { text-decoration: underline; text-underline-offset: 2px; }

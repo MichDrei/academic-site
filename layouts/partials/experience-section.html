@@ -24,6 +24,7 @@
           {{- with .advisor }} · advised by {{ . }}{{ end -}}
         </p>
         {{- with .project }}<p class="timeline-project">{{ . }}</p>{{ end }}
+        {{- with .project_url }}<a class="timeline-project-link" href="{{ partial "url.html" . }}">Project page {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon icon-xs") }}</a>{{ end }}
         {{- with .summary }}<p class="timeline-summary">{{ . }}</p>{{ end }}
         {{- with .bullets }}
         <details class="exp-details">

@@ -13,6 +13,7 @@
   location: "Shenzhen, China"
   type: "Live demo"
   role: "Team lead · live demo"
+  project_url: "/projects/directxa-hand/"
   summary: "The team presented the lab's dexterous-hand and manipulation results at the SZTU booth, with a live teleoperation demo that drew a continuous crowd of visitors."
   note: "26–28 November 2026 · SZTU booth"
   image_alt: "Zhenyuan Zhang giving a VR teleoperation demo at the SZTU booth, China Hi-Tech Fair 2026"
@@ -33,6 +34,7 @@
   location: "Zhuhai, China"
   type: "Invited talk"
   role: "Invited speaker"
+  project_url: "/projects/directxa-hand/"
   url: ""
   image_alt: "Zhenyuan Zhang giving an invited talk at the Guangdong–Hong Kong–Macao University Electromagnetics Forum"
   images:
@@ -49,6 +51,7 @@
   location: "Almaty, Kazakhstan"
   type: "Oral"
   role: "Presenter"
+  project_url: "/projects/directxa-hand/"
   url: "/publications/icca-2026/"
   link_label: "Paper"
   image_alt: "Zhenyuan Zhang presenting at IEEE ICCA 2026 in Almaty"

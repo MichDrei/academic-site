@@ -31,6 +31,9 @@
         {{- $href := . -}}{{- if hasPrefix . "/" }}{{ $href = partial "url.html" . }}{{ end -}}
         <a class="talk-link" href="{{ $href }}" target="_blank" rel="noopener">{{ partial "icon.html" (dict "name" "document" "class" "icon icon-xs") }} {{ $talk.programme_label | default "Programme" }}</a>
       {{- end -}}
+      {{- with $talk.project_url }}
+        <a class="talk-link" href="{{ partial "url.html" . }}">Project page {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon icon-xs") }}</a>
+      {{- end -}}
     </p>
     {{- with $talk.images }}
       {{- if gt (len .) 1 }}
