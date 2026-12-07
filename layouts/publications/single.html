@@ -17,7 +17,7 @@
       <p class="detail-authors">
         {{- range $i, $a := .Params.authors -}}
           {{- if $i }}<span class="sep">, </span>{{ end -}}
-          {{- if strings.Contains $a "Z. Zhang" }}<strong class="me">{{ $a }}</strong>{{ else }}{{ $a }}{{ end -}}
+          {{- if strings.Contains $a "Z. Zhang" }}<strong class="me"><a href="{{ partial "url.html" "/" }}" rel="author" title="Zhenyuan Zhang">{{ replace $a "Z. Zhang" "Zhenyuan Zhang" }}</a></strong>{{ else }}{{ $a }}{{ end -}}
         {{- end -}}
       </p>
       <p class="detail-venue">{{ .Params.venue }}{{ with .Params.pages }} · {{ . }}{{ end }}{{ with .Params.location }} · {{ . }}{{ end }}</p>

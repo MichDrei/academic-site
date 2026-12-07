@@ -10,11 +10,22 @@ authors:
   - "E. Zhang"
   - "J. Lyu"
   - "Q. Li"
+authors_full:
+  - "Silin Qiu"
+  - "Zhengyang Zhong"
+  - "Yanyi Wang"
+  - "Zhenyuan Zhang"
+  - "Enrui Zhang"
+  - "Jingke Lyu"
+  - "Qiang Li"
 venue: "2026 WRC Symposium on Advanced Robotics and Automation (WRC SARA)"
 venue_short: "IEEE WRC SARA 2026"
 venue_type: "Conference"
 pages: "pp. 97–103"
 location: "Beijing, China"
+doi: "10.1109/WRCSARA71458.2026.11732568"
+pages_first: "97"
+pages_last: "103"
 publisher: "IEEE"
 featured: true
 equal_contribution: true

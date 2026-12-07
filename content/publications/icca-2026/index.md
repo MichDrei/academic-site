@@ -10,11 +10,22 @@ authors:
   - "J. Lyu"
   - "Y. Li"
   - "Q. Li"
+authors_full:
+  - "Yanyi Wang"
+  - "Zhenyuan Zhang"
+  - "Mingqi Chen"
+  - "Junjie Long"
+  - "Jingke Lyu"
+  - "Yinggang Li"
+  - "Qiang Li"
 venue: "2026 IEEE 20th International Conference on Control and Automation (ICCA)"
 venue_short: "IEEE ICCA 2026"
 venue_type: "Conference"
 pages: "pp. 1839–1844"
 location: "Almaty, Kazakhstan"
+doi: "10.1109/ICCA69928.2026.11618238"
+pages_first: "1839"
+pages_last: "1844"
 publisher: "IEEE"
 featured: true
 equal_contribution: false

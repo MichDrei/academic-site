@@ -1,6 +1,6 @@
 ---
 title: "HandAdapt: Evolutionary Co-Design of Link Proportions and Control Policy for Direct-Drive Dexterous Hands"
-date: 2026-02-10
+date: 2026-09-15
 year: 2026
 authors:
   - "Y. Wang"

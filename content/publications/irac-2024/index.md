@@ -9,11 +9,21 @@ authors:
   - "Z. Wu"
   - "Q. Li"
   - "Z. Ming"
+authors_full:
+  - "Shukun Huang"
+  - "Zhenyuan Zhang"
+  - "Mingqi Chen"
+  - "Zhaoyang Wu"
+  - "Qiang Li"
+  - "Zhong Ming"
 venue: "2024 International Conference on Intelligent Robotics and Automatic Control (IRAC)"
 venue_short: "IEEE IRAC 2024"
 venue_type: "Conference"
 pages: "pp. 169–172"
 location: "Guangzhou, China"
+doi: "10.1109/IRAC63143.2024.10871387"
+pages_first: "169"
+pages_last: "172"
 publisher: "IEEE"
 featured: true
 equal_contribution: true

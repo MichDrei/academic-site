@@ -10,11 +10,22 @@ authors:
   - "S. Huang"
   - "X. Yin"
   - "Q. Li"
+authors_full:
+  - "Mingqi Chen"
+  - "Zhenyuan Zhang"
+  - "Zikai Yang"
+  - "Qihao Zhang"
+  - "Shukun Huang"
+  - "Xiaohong Yin"
+  - "Qiang Li"
 venue: "Climbing and Walking Robots Conference (CLAWAR 2025)"
 venue_short: "CLAWAR 2025"
 venue_type: "Conference"
 pages: "pp. 134–145"
 location: "Shenzhen, China"
+doi: "10.1007/978-3-032-09427-8_13"
+pages_first: "134"
+pages_last: "145"
 publisher: "Springer, Cham"
 featured: true
 equal_contribution: true

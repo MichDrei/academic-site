@@ -477,7 +477,27 @@ own fonts.
 
 ---
 
-## 8. Third-party assets
+## 8. Search visibility
+
+Every publication page now emits Google Scholar `citation_*` tags and a
+`ScholarlyArticle` JSON-LD block with the full author list, DOI, PDF URL and a
+link from Zhenyuan Zhang to this homepage. The site also ships `robots.txt` and
+a generated `sitemap.xml`.
+
+After deploying:
+
+1. Add the site to **Google Search Console** and **Bing Webmaster Tools**.
+2. Submit `https://<user>.github.io/<repo>/sitemap.xml` and request indexing for
+   each publication URL.
+3. Create/claim a **Google Scholar** profile and add this homepage as the
+   website. Link the same papers from **ResearchGate**, **ORCID** and the lab
+   page (`https://tusz-agdr.github.io/`).
+4. Ask coauthors or the lab to link to the individual paper pages, not only the
+   homepage. Inbound links are the main long-term ranking signal.
+5. Expect weeks to months; new GitHub Pages sites usually rank slowly even with
+   perfect on-page metadata.
+
+## 9. Third-party assets
 
 - **Hugo** — Apache-2.0.
 - **Inter**, **Newsreader**, **JetBrains Mono** — SIL Open Font License 1.1.
