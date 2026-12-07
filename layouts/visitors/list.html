@@ -1,0 +1,100 @@
+{{ define "main" }}
+{{- $umami := site.Params.analytics.umami -}}
+{{ partial "page-header.html" (dict
+  "kicker" "Analytics"
+  "title" "Visitor log"
+  "lead" "Aggregate, cookie-free traffic statistics for this site. Locations are resolved at country level; no personal data is stored."
+) }}
+
+<section class="section section--tight">
+  <div class="container">
+    {{- if and $umami.enabled $umami.website_id $umami.share_id }}
+    <div class="visitor-shell"
+      data-visitor-log
+      data-api="https://gateway-us.umami.is/api"
+      data-share-id="{{ $umami.share_id }}"
+      data-share-url="{{ $umami.share_url }}"
+      data-website-id="{{ $umami.website_id }}"
+      data-centroids="{{ partial "url.html" "data/country-centroids.json" }}"
+      data-mask="{{ partial "url.html" "images/visitors/world-mask.png" }}">
+
+      <div class="visitor-toolbar">
+        <div>
+          <p class="eyebrow">Umami Cloud · cookie-free</p>
+          <h2 class="visitor-heading">Traffic overview</h2>
+        </div>
+        <div class="visitor-range" role="group" aria-label="Date range">
+          <button type="button" class="visitor-range-btn" data-range="7">7 days</button>
+          <button type="button" class="visitor-range-btn is-active" data-range="30">30 days</button>
+          <button type="button" class="visitor-range-btn" data-range="90">90 days</button>
+        </div>
+      </div>
+
+      <div class="visitor-kpis">
+        <div class="visitor-kpi"><span class="visitor-kpi-label">Pageviews</span><strong data-kpi="pageviews">—</strong></div>
+        <div class="visitor-kpi"><span class="visitor-kpi-label">Unique visitors</span><strong data-kpi="visitors">—</strong></div>
+        <div class="visitor-kpi"><span class="visitor-kpi-label">Visits</span><strong data-kpi="visits">—</strong></div>
+        <div class="visitor-kpi"><span class="visitor-kpi-label">Countries</span><strong data-kpi="countries">—</strong></div>
+      </div>
+
+      <div class="visitor-grid">
+        <section class="visitor-panel visitor-panel--map">
+          <div class="visitor-panel-head">
+            <h3>World map</h3>
+            <span data-range-label>Last 30 days</span>
+          </div>
+          <div class="visitor-map">
+            <img class="visitor-land" src="{{ partial "url.html" "images/visitors/world-mask.png" }}" alt="" width="1000" height="500" loading="lazy">
+            <div class="visitor-dots" data-visitor-dots aria-hidden="true"></div>
+            <p class="visitor-map-empty" data-map-empty>Waiting for the first visits…</p>
+          </div>
+        </section>
+
+        <section class="visitor-panel">
+          <div class="visitor-panel-head">
+            <h3>Pageviews over time</h3>
+            <span>Daily</span>
+          </div>
+          <div class="visitor-chart-wrap">
+            <svg class="visitor-chart" data-visitor-chart viewBox="0 0 640 200" role="img" aria-label="Pageviews over time"></svg>
+            <p class="visitor-chart-empty" data-chart-empty>No pageviews in this period.</p>
+          </div>
+        </section>
+
+        <section class="visitor-panel">
+          <div class="visitor-panel-head">
+            <h3>Top countries</h3>
+            <span>Visitors</span>
+          </div>
+          <div class="visitor-table" data-country-table>
+            <p class="visitor-table-empty">No location data yet.</p>
+          </div>
+        </section>
+
+        <section class="visitor-panel">
+          <div class="visitor-panel-head">
+            <h3>Top pages</h3>
+            <span>Views</span>
+          </div>
+          <div class="visitor-table" data-page-table>
+            <p class="visitor-table-empty">No page data yet.</p>
+          </div>
+        </section>
+      </div>
+
+      <p class="visitor-foot">
+        <span data-visitor-updated>Loading analytics…</span>
+        <a href="{{ $umami.share_url }}" target="_blank" rel="noopener">Open in Umami ↗</a>
+      </p>
+      <p class="visitor-error" data-visitor-error hidden>Analytics could not be loaded right now. <a href="{{ $umami.share_url }}" target="_blank" rel="noopener">Open the dashboard directly</a>.</p>
+    </div>
+    {{- else }}
+    <div class="visitor-panel">
+      <p class="visitor-table-empty">Analytics is not configured yet.</p>
+    </div>
+    {{- end }}
+  </div>
+</section>
+
+<script defer src="{{ partial "url.html" "js/visitors.js" }}"></script>
+{{ end }}

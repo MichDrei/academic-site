@@ -45,6 +45,13 @@
   })();
 </script>
 
+{{- with site.Params.analytics.umami }}
+{{- if and .enabled .website_id (hugo.IsProduction) }}
+<link rel="preconnect" href="https://cloud.umami.is" crossorigin>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="{{ .website_id }}"{{ with .domains }} data-domains="{{ . }}"{{ end }}></script>
+{{- end }}
+{{- end }}
+
 <link rel="icon" href="{{ partial "url.html" "favicon.svg" }}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{ partial "url.html" "uploads/avatar.jpg" }}">
 

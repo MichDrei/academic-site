@@ -32,3 +32,15 @@ appearance:
 
 # Social sharing card (place a 1200×630 image in static/images/)
 og_image: "images/og-card.png"
+
+
+# ── Analytics (Umami Cloud) ─────────────────────────────────────────────────
+# Website ID from Umami → Websites → your site → Tracking code.
+# `domains` prevents localhost previews from being counted.
+analytics:
+  umami:
+    enabled: true
+    website_id: "05cbef8d-8113-4da1-b9e4-b3cb4a48f651"
+    domains: "michdrei.github.io"
+    share_id: "RDtU5EdIbTAvNaoB"
+    share_url: "https://cloud.umami.is/share/RDtU5EdIbTAvNaoB"

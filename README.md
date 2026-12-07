@@ -73,6 +73,7 @@ hugo --minify
 │   ├── projects/<slug>/index.md     # ← one folder per project
 │   ├── education/_index.md          # education detail page
 │   ├── blog/_index.md               # blog index (Coming soon)
+│   ├── visitors/_index.md           # public Umami visitor log
 │   └── cv/_index.md                 # CV page
 ├── data/
 │   ├── cv.yaml            # education, experience, honors, service, skills
