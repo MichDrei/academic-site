@@ -66,6 +66,9 @@ links:
   - icon: "researchgate"
     label: "ResearchGate"
     url: "https://www.researchgate.net/profile/Zhenyuan-Zhang-10"
+  - icon: "orcid"
+    label: "ORCID"
+    url: "https://orcid.org/0009-0000-2042-7683"
   # Add Google Scholar when a profile exists:
   # - icon: "scholar"
   #   label: "Google Scholar"

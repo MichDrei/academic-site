@@ -122,7 +122,7 @@ Open `content/authors/admin/_index.md`:
 - `bio` — Markdown, two short paragraphs work best
 - `interests` — the chips under the bio
 - `status` — the “Open to Ph.D. opportunities” card
-- `links` — Email / GitHub / ResearchGate. Add Google Scholar, ORCID or
+- `links` — Email / GitHub / ResearchGate / ORCID. Add Google Scholar or
   LinkedIn only once a real profile URL exists; leaving an entry out hides the
   icon completely.
 
@@ -410,8 +410,8 @@ two theme blocks to re-skin the whole site.
 ## 5. Content provenance
 
 All text in this repository was derived from Zhenyuan Zhang's CV. A few links
-are intentionally omitted (Google Scholar, ORCID, LinkedIn) because no profile
-URLs were available; GitHub and ResearchGate point to the real profiles. The
+are intentionally omitted (Google Scholar, LinkedIn) because no profile URLs
+were available; GitHub, ResearchGate and ORCID point to the real profiles. The
 `Fall 2027` status line is a default —
 edit it in `content/authors/admin/_index.md`.
 

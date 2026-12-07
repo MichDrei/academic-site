@@ -90,6 +90,7 @@
   "description" (site.Params.description | plainify)
   "affiliation" (dict "@type" "Organization" "name" "Shenzhen Technology University" "url" "https://www.sztu.edu.cn/")
   "sameAs" $sameAs
+  "identifier" (dict "@type" "PropertyValue" "propertyID" "ORCID" "value" "https://orcid.org/0009-0000-2042-7683")
   "knowsAbout" (cond (ne $author nil) $author.Params.interests (slice))
 -}}
 {{ $ld | jsonify (dict "indent" "  ") | safeJS }}
@@ -121,7 +122,7 @@
 {{- $ldAuthors := slice -}}
 {{- range (.Params.authors_full | default .Params.authors) -}}
   {{- $person := dict "@type" "Person" "name" . -}}
-  {{- if eq . "Zhenyuan Zhang" }}{{ $person = merge $person (dict "url" site.BaseURL "sameAs" $authorSameAs) }}{{ end -}}
+  {{- if eq . "Zhenyuan Zhang" }}{{ $person = merge $person (dict "url" site.BaseURL "sameAs" $authorSameAs "identifier" (dict "@type" "PropertyValue" "propertyID" "ORCID" "value" "https://orcid.org/0009-0000-2042-7683")) }}{{ end -}}
   {{- $ldAuthors = $ldAuthors | append $person -}}
 {{- end -}}
 {{- $ld := dict
