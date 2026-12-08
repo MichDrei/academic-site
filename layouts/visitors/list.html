@@ -3,7 +3,7 @@
 {{ partial "page-header.html" (dict
   "kicker" "Analytics"
   "title" "Visitor log"
-  "lead" "Aggregate, cookie-free traffic statistics for this site. Locations are resolved at country level; no personal data is stored."
+  "lead" "Aggregate, cookie-free traffic statistics for this site. Locations are resolved at city level when available, otherwise by country or region; no personal data is stored."
 ) }}
 
 <section class="section section--tight">
@@ -34,7 +34,7 @@
         <div class="visitor-kpi"><span class="visitor-kpi-label">Pageviews</span><strong data-kpi="pageviews">—</strong></div>
         <div class="visitor-kpi"><span class="visitor-kpi-label">Unique visitors</span><strong data-kpi="visitors">—</strong></div>
         <div class="visitor-kpi"><span class="visitor-kpi-label">Visits</span><strong data-kpi="visits">—</strong></div>
-        <div class="visitor-kpi"><span class="visitor-kpi-label">Countries</span><strong data-kpi="countries">—</strong></div>
+        <div class="visitor-kpi"><span class="visitor-kpi-label">Countries / regions</span><strong data-kpi="countries">—</strong></div>
       </div>
 
       <div class="visitor-grid">
@@ -63,7 +63,7 @@
 
         <section class="visitor-panel">
           <div class="visitor-panel-head">
-            <h3>Top countries</h3>
+            <h3>Top countries / regions</h3>
             <span>Visitors</span>
           </div>
           <div class="visitor-table" data-country-table>
@@ -72,6 +72,16 @@
         </section>
 
         <section class="visitor-panel">
+          <div class="visitor-panel-head">
+            <h3>Top cities</h3>
+            <span>Visitors</span>
+          </div>
+          <div class="visitor-table" data-city-table>
+            <p class="visitor-table-empty">No city data yet.</p>
+          </div>
+        </section>
+
+        <section class="visitor-panel visitor-panel--wide">
           <div class="visitor-panel-head">
             <h3>Top pages</h3>
             <span>Views</span>

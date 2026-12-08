@@ -21,6 +21,11 @@
     }
     return String(code || 'Unknown');
   }
+  function cityLabel(city, country) {
+    var name = String(city || '').trim();
+    if (!name || /^unknown$/i.test(name)) return '';
+    return name + (country ? ', ' + countryName(country) : '');
+  }
   function dateLabel(ms) {
     return new Date(ms).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
   }
@@ -36,9 +41,69 @@
     });
   }
 
-  function setRangeLabel() {
-    text('[data-range-label]', 'Last ' + days + ' days');
+  function geocode(city, country) {
+    var name = String(city || '').trim();
+    if (!name || /^unknown$/i.test(name)) return Promise.resolve(null);
+    var key = 'visitor-geocode:' + country + ':' + name;
+    try {
+      var cached = localStorage.getItem(key);
+      if (cached) return Promise.resolve(JSON.parse(cached));
+    } catch (e) {}
+    var url = 'https://geocoding-api.open-meteo.com/v1/search?name=' +
+      encodeURIComponent(name) + '&count=5&language=en&format=json';
+    return fetch(url).then(function (res) {
+      if (!res.ok) throw new Error('geocode ' + res.status);
+      return res.json();
+    }).then(function (data) {
+      var results = data.results || [];
+      var match = results.filter(function (r) { return r.country_code === country; })[0] || results[0];
+      if (!match) return null;
+      var place = { latitude: match.latitude, longitude: match.longitude };
+      try { localStorage.setItem(key, JSON.stringify(place)); } catch (e) {}
+      return place;
+    }).catch(function () { return null; });
   }
+
+  function buildPoints(cities, countries, centroids) {
+    var byCode = {}, byName = {};
+    centroids.forEach(function (c) {
+      byCode[String(c.code).toUpperCase()] = c;
+      byName[String(c.name).toLowerCase()] = c;
+    });
+    var tasks;
+    if (cities.length) {
+      tasks = cities.slice(0, 30).map(function (c) {
+        var count = Number(c.y) || 0;
+        var label = cityLabel(c.x, c.country) || countryName(c.country);
+        return geocode(c.x, c.country).then(function (place) {
+          if (place) return { lat: place.latitude, lng: place.longitude, count: count, label: label };
+          var fallback = byCode[String(c.country || '').toUpperCase()];
+          return fallback ? { lat: fallback.lat, lng: fallback.lng, count: count, label: label } : null;
+        });
+      });
+    } else {
+      tasks = countries.map(function (c) {
+        var key = String(c.x || '').toUpperCase();
+        var place = byCode[key] || byName[String(c.x || '').toLowerCase()];
+        return Promise.resolve(place ? { lat: place.lat, lng: place.lng, count: Number(c.y) || 0, label: countryName(c.x) } : null);
+      });
+    }
+    if (cities.length) {
+      var cityCountries = {};
+      cities.forEach(function (c) { cityCountries[String(c.country || '').toUpperCase()] = true; });
+      countries.forEach(function (c) {
+        var code = String(c.x || '').toUpperCase();
+        if (cityCountries[code]) return;
+        var place = byCode[code] || byName[String(c.x || '').toLowerCase()];
+        if (place) tasks.push(Promise.resolve({ lat: place.lat, lng: place.lng, count: Number(c.y) || 0, label: countryName(c.x) }));
+      });
+    }
+    return Promise.all(tasks).then(function (points) {
+      return points.filter(function (p) { return p && p.lat != null && p.lng != null; });
+    });
+  }
+
+  function setRangeLabel() { text('[data-range-label]', 'Last ' + days + ' days'); }
 
   function setKpis(stats, countries) {
     text('[data-kpi="pageviews"]', number.format(stats.pageviews || 0));
@@ -47,35 +112,23 @@
     text('[data-kpi="countries"]', number.format(countries.length));
   }
 
-  function renderMap(countries, centroids) {
+  function renderMap(points) {
     var dots = q('[data-visitor-dots]');
     var empty = q('[data-map-empty]');
     if (!dots) return;
     dots.textContent = '';
-    var byCode = {};
-    var byName = {};
-    centroids.forEach(function (c) {
-      byCode[String(c.code).toUpperCase()] = c;
-      byName[String(c.name).toLowerCase()] = c;
-    });
     var max = 1;
-    countries.forEach(function (c) { max = Math.max(max, Number(c.y) || 0); });
-    var placed = 0;
-    countries.forEach(function (c) {
-      var key = String(c.x || '').toUpperCase();
-      var place = byCode[key] || byName[String(c.x || '').toLowerCase()];
-      if (!place) return;
-      var size = 8 + Math.round(14 * Math.sqrt((Number(c.y) || 0) / max));
+    points.forEach(function (p) { max = Math.max(max, p.count || 0); });
+    points.forEach(function (p) {
       var dot = document.createElement('span');
       dot.className = 'visitor-dot';
-      dot.style.left = ((place.lng + 180) / 360 * 100).toFixed(3) + '%';
-      dot.style.top = ((90 - place.lat) / 180 * 100).toFixed(3) + '%';
-      dot.style.setProperty('--dot-size', size + 'px');
-      dot.title = countryName(c.x) + ': ' + number.format(c.y || 0) + ' visitors';
+      dot.style.left = ((p.lng + 180) / 360 * 100).toFixed(3) + '%';
+      dot.style.top = ((90 - p.lat) / 180 * 100).toFixed(3) + '%';
+      dot.style.setProperty('--dot-size', (8 + Math.round(14 * Math.sqrt((p.count || 0) / max))) + 'px');
+      dot.title = p.label + ': ' + number.format(p.count || 0) + ' visitors';
       dots.appendChild(dot);
-      placed++;
     });
-    if (empty) empty.hidden = placed > 0;
+    if (empty) empty.hidden = points.length > 0;
   }
 
   function renderTable(container, rows, labelFn, valueLabel) {
@@ -95,7 +148,7 @@
       row.className = 'visitor-table-row';
       var label = document.createElement('span');
       label.className = 'visitor-table-label';
-      label.textContent = labelFn(r.x);
+      label.textContent = labelFn(r.x, r.country);
       var value = document.createElement('span');
       value.className = 'visitor-table-value';
       value.textContent = number.format(r.y || 0);
@@ -131,12 +184,20 @@
       return [padL + i * step, padT + innerH - ((Number(d.y) || 0) / max) * innerH];
     });
     var line = points.map(function (p) { return (p[0].toFixed(1) + ',' + p[1].toFixed(1)); }).join(' ');
-    var area = 'M' + padL + ',' + (padT + innerH) + ' L' + line.replace(/ /g, ' L') + ' L' + (padL + innerW) + ',' + (padT + innerH) + ' Z';
     var grid = '';
     for (var i = 0; i <= 3; i++) {
       var y = padT + (innerH / 3) * i;
       grid += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" class="visitor-chart-grid"/>';
     }
+    if (data.length === 1) {
+      svg.innerHTML = grid +
+        '<line x1="' + padL + '" y1="' + points[0][1] + '" x2="' + (W - padR) + '" y2="' + points[0][1] + '" class="visitor-chart-line"/>' +
+        '<circle cx="' + points[0][0] + '" cy="' + points[0][1] + '" r="3.2" class="visitor-chart-dot"/>' +
+        '<text class="visitor-chart-label" x="' + padL + '" y="' + (H - 6) + '">' + dateLabel(data[0].x) + '</text>' +
+        '<text class="visitor-chart-label" x="' + (W - padR) + '" y="' + (H - 6) + '" text-anchor="end">' + dateLabel(data[0].x) + '</text>';
+      return;
+    }
+    var area = 'M' + padL + ',' + (padT + innerH) + ' L' + line.replace(/ /g, ' L') + ' L' + (padL + innerW) + ',' + (padT + innerH) + ' Z';
     svg.innerHTML = grid +
       '<path class="visitor-chart-area" d="' + area + '"/>' +
       '<polyline class="visitor-chart-line" points="' + line + '"/>' +
@@ -153,22 +214,26 @@
     Promise.all([
       apiGet(base + '/stats' + qs, true),
       apiGet(base + '/metrics' + qs + '&type=country&limit=50', true),
+      apiGet(base + '/metrics' + qs + '&type=city&limit=50', true),
       apiGet(base + '/metrics' + qs + '&type=path&limit=10', true),
       apiGet(base + '/pageviews' + qs + '&unit=day&timezone=Asia%2FShanghai', true),
       fetch(centroidsUrl).then(function (r) { return r.json(); })
     ]).then(function (results) {
       var stats = results[0] || {};
       var countries = results[1] || [];
-      var pages = results[2] || [];
-      var series = results[3] || {};
-      var centroids = results[4] || [];
+      var cities = results[2] || [];
+      var pages = results[3] || [];
+      var series = results[4] || {};
+      var centroids = results[5] || [];
       setKpis(stats, countries);
-      renderMap(countries, centroids);
-      renderTable(q('[data-country-table]'), countries.slice(0, 8), countryName, 'visitors');
+      renderTable(q('[data-country-table]'), countries.slice(0, 8), function (code) { return countryName(code); }, 'visitors');
+      renderTable(q('[data-city-table]'), cities.slice(0, 8), cityLabel, 'visitors');
       renderTable(q('[data-page-table]'), pages, function (path) {
         return String(path || '/').replace(/^\/academic-site(?=\/|$)/, '') || '/';
       }, 'views');
       renderChart(series);
+      return buildPoints(cities, countries, centroids).then(renderMap);
+    }).then(function () {
       text('[data-visitor-updated]', 'Updated ' + new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }));
       root.classList.remove('is-loading');
     }).catch(function (err) {
