@@ -58,7 +58,7 @@ featured: true
 
 ### 2. 跨学科协同与整机重构（2025.12–2026.11）
 
-项目历时约一年，最初作为我的本科毕业设计课题启动。在设计流程上，我们首先基于团队发表于 [ICCA 2026](../../publications/icca-2026/) 的优化方法（2023 级本科生王彦一为第一作者，本人为第二作者），求解出最大化对指包络空间的灵巧手几何参数；随后由工业设计师梁桂瑜（2022 级毕业生，我的舍友，现就职于大寰机器人）基于该参数完成仿生外观造型；我则主导了整手的内部机电堆叠与工程化落地，涵盖外壳拆件、电机空间布置、结构件设计、电气系统与走线规划及装配工艺设计。
+项目历时约一年，最初作为我的本科毕业设计课题启动。在设计流程上，我们首先基于团队发表于 [ICCA 2026](../../publications/icca-2026/) 的优化方法（2023 级本科生<a href="https://wyy-derrick.github.io/" target="_blank" rel="noopener">王彦一</a>为第一作者，本人为第二作者），求解出最大化对指包络空间的灵巧手几何参数；随后由工业设计师梁桂瑜（2022 级毕业生，我的舍友，现就职于大寰机器人）基于该参数完成仿生外观造型；我则主导了整手的内部机电堆叠与工程化落地，涵盖外壳拆件、电机空间布置、结构件设计、电气系统与走线规划及装配工艺设计。
 
 - **初版验证：** 2026 年 5 月，我完成了初版样机的装配并顺利完成本科毕业论文，但初版在结构紧凑度与工程细节上仍存在明显不足。
 - **深度重构：** 2026 年 7 月至 11 月，我对初版的内部堆叠方案进行了推倒重来式的系统性重构，彻底理顺了机械干涉、走线冗余与装配公差等问题。
@@ -130,7 +130,7 @@ Micro direct-drive actuators present an “impossible triangle” of performance
 
 ### 3.2 Cross-disciplinary collaboration and full-hand reconstruction (Dec 2025–Nov 2026)
 
-The project lasted about one year and began as my undergraduate thesis. In the design flow, we first used the optimization method published by the team at [ICCA 2026](../../publications/icca-2026/) (Yanyi Wang, undergraduate class of 2023, is first author; I am second author) to solve for the hand geometry that maximizes the opposed-finger envelope space. Industrial designer Guiyu Liang (class of 2022, my roommate, now at DH Robotics) then completed the bio-inspired exterior based on those parameters. I led the internal electromechanical stacking and engineering implementation, including shell splitting, motor placement, structural-part design, the electrical system and cable routing, and assembly-process design.
+The project lasted about one year and began as my undergraduate thesis. In the design flow, we first used the optimization method published by the team at [ICCA 2026](../../publications/icca-2026/) (<a href="https://wyy-derrick.github.io/" target="_blank" rel="noopener">Yanyi Wang</a>, undergraduate class of 2023, is first author; I am second author) to solve for the hand geometry that maximizes the opposed-finger envelope space. Industrial designer Guiyu Liang (class of 2022, my roommate, now at DH Robotics) then completed the bio-inspired exterior based on those parameters. I led the internal electromechanical stacking and engineering implementation, including shell splitting, motor placement, structural-part design, the electrical system and cable routing, and assembly-process design.
 
 - **First prototype:** In May 2026 I assembled the first prototype and completed my undergraduate thesis. The prototype still fell short in compactness and engineering detail.
 - **Deep rebuild:** From July to November 2026 I systematically rebuilt the internal stacking, resolving mechanical interference, cable redundancy and assembly tolerances.
