@@ -2231,3 +2231,17 @@ html[data-project-lang="zh"] .project-lang--zh { display: block; }
   .visitor-map { aspect-ratio: 2 / 1.1; }
 }
 .visitor-map-empty[hidden] { display: none; }
+
+/* ── Homepage visitor map ────────────────────────────────────────────────── */
+.home-visitors { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(240px, 0.55fr); gap: 24px; align-items: stretch; }
+.home-visitors-map { aspect-ratio: 2 / 1; }
+.home-visitors-side { display: flex; flex-direction: column; justify-content: center; }
+.home-visitors-note { max-width: 34ch; font-size: 12px; line-height: 1.6; color: var(--muted); }
+.home-visitors-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0 16px; }
+.home-visitors-kpi { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.home-visitors-kpi span { display: block; font-family: var(--font-mono); font-size: 8.5px; color: var(--muted); }
+.home-visitors-kpi strong { display: block; margin-top: 4px; font-family: var(--font-mono); font-size: 19px; font-weight: 500; letter-spacing: -0.03em; }
+@media (max-width: 880px) {
+  .home-visitors { grid-template-columns: 1fr; }
+  .home-visitors-note { max-width: none; }
+}

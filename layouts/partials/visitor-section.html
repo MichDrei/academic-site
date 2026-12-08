@@ -1,0 +1,38 @@
+{{- $umami := site.Params.analytics.umami -}}
+{{- if and $umami.enabled $umami.website_id $umami.share_id }}
+<section class="section" id="visitors">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">09 — Analytics</p>
+        <h2 class="section-title">Visitor log</h2>
+      </div>
+      <a class="section-link" href="{{ partial "url.html" "/visitors/" }}">Full statistics {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon icon-sm") }}</a>
+    </div>
+
+    <div class="home-visitors"
+      data-home-visitors
+      data-api="https://gateway-us.umami.is/api"
+      data-share-id="{{ $umami.share_id }}"
+      data-website-id="{{ $umami.website_id }}"
+      data-centroids="{{ partial "url.html" "data/country-centroids.json" }}"
+      data-mask="{{ partial "url.html" "images/visitors/world-mask.png" }}">
+      <div class="visitor-map home-visitors-map">
+        <img class="visitor-land" src="{{ partial "url.html" "images/visitors/world-mask.png" }}" alt="" width="1000" height="500" loading="lazy">
+        <div class="visitor-dots" data-home-visitor-dots aria-hidden="true"></div>
+        <p class="visitor-map-empty" data-home-map-empty>Waiting for the first visits…</p>
+      </div>
+      <div class="home-visitors-side">
+        <p class="home-visitors-note">A quiet, aggregate view of where readers come from. No cookies, no personal data.</p>
+        <div class="home-visitors-kpis">
+          <div class="home-visitors-kpi"><span>Pageviews</span><strong data-home-kpi="pageviews">—</strong></div>
+          <div class="home-visitors-kpi"><span>Visitors</span><strong data-home-kpi="visitors">—</strong></div>
+          <div class="home-visitors-kpi"><span>Countries</span><strong data-home-kpi="countries">—</strong></div>
+        </div>
+        <a class="text-link" href="{{ partial "url.html" "/visitors/" }}">Open visitor log {{ partial "icon.html" (dict "name" "arrow-right" "class" "icon icon-xs") }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+<script defer src="{{ partial "url.html" "js/home-visitors.js" }}"></script>
+{{- end }}
