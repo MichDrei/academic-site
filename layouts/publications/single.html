@@ -42,7 +42,7 @@
           <h2 class="detail-h2">Video</h2>
           <div class="bili-player">
             {{- if $.Params.video_file }}
-            <video controls preload="metadata" playsinline
+            <video controls preload="none" playsinline
               {{- with $.Params.video_poster }} poster="{{ partial "url.html" . }}"{{ else }}{{ with $.Params.image }} poster="{{ partial "url.html" . }}"{{ end }}{{ end }}>
               <source src="{{ partial "url.html" $.Params.video_file }}" type="video/mp4">
               Your browser does not support the video tag.

@@ -109,6 +109,26 @@
     });
   }
 
+  /* ── Hover-prefetch internal pages for faster navigation ───────────────── */
+  if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+    var prefetched = {};
+    document.addEventListener('pointerover', function (e) {
+      var link = e.target.closest('a[href]');
+      if (!link || link.target === '_blank' || link.hasAttribute('download')) return;
+      var url;
+      try { url = new URL(link.href, window.location.href); } catch (err) { return; }
+      if (url.origin !== window.location.origin) return;
+      if (url.pathname === window.location.pathname) return;
+      if (prefetched[url.pathname]) return;
+      prefetched[url.pathname] = true;
+      var hint = document.createElement('link');
+      hint.rel = 'prefetch';
+      hint.as = 'document';
+      hint.href = url.href;
+      document.head.appendChild(hint);
+    }, { passive: true });
+  }
+
   /* ── Bilingual project pages ───────────────────────────────────────────── */
   var langButtons = Array.prototype.slice.call(document.querySelectorAll('[data-project-lang-btn]'));
   if (langButtons.length) {

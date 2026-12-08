@@ -48,7 +48,18 @@
 {{- with site.Params.analytics.umami }}
 {{- if and .enabled .website_id (hugo.IsProduction) }}
 <link rel="preconnect" href="https://cloud.umami.is" crossorigin>
-<script defer src="https://cloud.umami.is/script.js" data-website-id="{{ .website_id }}"{{ with .domains }} data-domains="{{ . }}"{{ end }}></script>
+<script>
+  window.addEventListener('load', function () {
+    window.setTimeout(function () {
+      var s = document.createElement('script');
+      s.defer = true;
+      s.src = 'https://cloud.umami.is/script.js';
+      s.setAttribute('data-website-id', '{{ .website_id }}');
+      {{- with .domains }}s.setAttribute('data-domains', '{{ . }}');{{ end }}
+      document.head.appendChild(s);
+    }, 250);
+  });
+</script>
 {{- end }}
 {{- end }}
 
@@ -62,7 +73,7 @@
 {{- $css := resources.Get "css/main.css" | minify | fingerprint -}}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 
-{{- if or (eq .Section "projects") .Params.math }}
+{{- if .Params.math }}
   <link rel="stylesheet" href="{{ partial "url.html" "katex/katex.min.css" }}">
   <script defer src="{{ partial "url.html" "katex/katex.min.js" }}"></script>
   <script defer src="{{ partial "url.html" "katex/auto-render.min.js" }}"></script>

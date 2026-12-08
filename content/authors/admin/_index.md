@@ -22,9 +22,9 @@ location: "Shenzhen, China"
 # Two-layer avatar: the first image shows by default; hovering over (or
 # keyboard-focusing) the avatar cross-fades to the real photo. Remove
 # avatar_first to show the photo immediately.
-avatar: "uploads/avatar.jpg"
+avatar: "uploads/avatar.webp"
 avatar_alt: "Portrait of Zhenyuan Zhang in graduation gown"
-avatar_first: "uploads/avatar-first-layer.jpg"
+avatar_first: "uploads/avatar-first-layer.webp"
 avatar_first_alt: "Pixel-art portrait of Zhenyuan Zhang with the Marina Bay skyline"
 
 # Two short paragraphs work best. Markdown is supported.

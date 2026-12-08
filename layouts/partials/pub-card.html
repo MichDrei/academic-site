@@ -11,10 +11,10 @@
       {{- if $homeWebp }}
       <picture>
         <source srcset="{{ partial "url.html" $homeWebp }}" type="image/webp">
-        <img src="{{ partial "url.html" . }}" alt="{{ $homeAlt }}" loading="lazy" decoding="async">
+        <img src="{{ partial "url.html" . }}" alt="{{ $homeAlt }}" loading="lazy" decoding="async" fetchpriority="low">
       </picture>
       {{- else }}
-      <img src="{{ partial "url.html" . }}" alt="{{ $homeAlt }}" loading="lazy" decoding="async">
+      <img src="{{ partial "url.html" . }}" alt="{{ $homeAlt }}" loading="lazy" decoding="async" fetchpriority="low">
       {{- end }}
     {{- else }}
       <span class="pub-figure-fallback">{{ partial "icon.html" (dict "name" "document" "class" "icon") }}</span>

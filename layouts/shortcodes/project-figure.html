@@ -2,6 +2,6 @@
 {{- $caption := .Get "caption" -}}
 {{- $alt := .Get "alt" | default $caption -}}
 <figure class="project-figure {{ .Get "class" }}">
-  <img src="{{ partial "url.html" $src }}" alt="{{ $alt }}" loading="lazy">
+  <img src="{{ partial "url.html" $src }}" alt="{{ $alt }}" loading="lazy" decoding="async" fetchpriority="low">
   {{- with $caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
 </figure>

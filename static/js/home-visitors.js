@@ -20,10 +20,17 @@
     if (!name || /^unknown$/i.test(name)) return '';
     return name + (country ? ', ' + countryName(country) : '');
   }
+  function fetchTimeout(url, options, ms) {
+    var controller = new AbortController();
+    var timer = window.setTimeout(function () { controller.abort(); }, ms || 6000);
+    options = options || {};
+    options.signal = controller.signal;
+    return fetch(url, options).finally(function () { window.clearTimeout(timer); });
+  }
   function get(path, auth, token) {
     var headers = { accept: 'application/json' };
     if (auth) { headers['x-umami-share-token'] = token; headers['x-umami-share-context'] = '1'; }
-    return fetch(api + path, { headers: headers }).then(function (r) {
+    return fetchTimeout(api + path, { headers: headers }, 8000).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     });
@@ -38,7 +45,7 @@
     } catch (e) {}
     var url = 'https://geocoding-api.open-meteo.com/v1/search?name=' +
       encodeURIComponent(name) + '&count=5&language=en&format=json';
-    return fetch(url).then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
+    return fetchTimeout(url, {}, 4000).then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
       var results = (data && data.results) || [];
       var match = results.filter(function (r) { return r.country_code === country; })[0] || results[0];
       if (!match) return null;
@@ -102,6 +109,7 @@
     });
     if (empty) empty.hidden = points.length > 0;
   }
+  function start() {
   get('/share/' + encodeURIComponent(shareId), false).then(function (share) {
     var token = share.token;
     websiteId = (share.websiteIds && share.websiteIds[0]) || websiteId;
@@ -115,8 +123,25 @@
       fetch(centroidsUrl).then(function (r) { return r.json(); })
     ]);
   }).then(function (results) {
-    return buildPoints(results[2] || [], results[1] || [], results[3] || []).then(function (points) {
-      render(points, results[0] || {}, results[1] || []);
+    var stats = results[0] || {};
+    var countries = results[1] || [];
+    setText('pageviews', number.format(stats.pageviews || 0));
+    setText('visitors', number.format(stats.visitors || 0));
+    setText('countries', number.format(countries.length));
+    return buildPoints(results[2] || [], countries, results[3] || []).then(function (points) {
+      render(points, stats, countries);
     });
   }).catch(function (err) { console.error('[home-visitors]', err); });
+  }
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) {
+        observer.disconnect();
+        start();
+      }
+    }, { rootMargin: '300px' });
+    observer.observe(root);
+  } else {
+    start();
+  }
 })();

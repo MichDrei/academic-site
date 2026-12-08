@@ -29,13 +29,20 @@
   function dateLabel(ms) {
     return new Date(ms).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
   }
+  function fetchTimeout(url, options, ms) {
+    var controller = new AbortController();
+    var timer = window.setTimeout(function () { controller.abort(); }, ms || 6000);
+    options = options || {};
+    options.signal = controller.signal;
+    return fetch(url, options).finally(function () { window.clearTimeout(timer); });
+  }
   function apiGet(path, auth) {
     var headers = { accept: 'application/json' };
     if (auth) {
       headers['x-umami-share-token'] = token;
       headers['x-umami-share-context'] = '1';
     }
-    return fetch(api + path, { headers: headers }).then(function (res) {
+    return fetchTimeout(api + path, { headers: headers }, 8000).then(function (res) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.json();
     });
@@ -51,7 +58,7 @@
     } catch (e) {}
     var url = 'https://geocoding-api.open-meteo.com/v1/search?name=' +
       encodeURIComponent(name) + '&count=5&language=en&format=json';
-    return fetch(url).then(function (res) {
+    return fetchTimeout(url, {}, 4000).then(function (res) {
       if (!res.ok) throw new Error('geocode ' + res.status);
       return res.json();
     }).then(function (data) {
